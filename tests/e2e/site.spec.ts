@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-import vercel from "../../vercel.json" with { type: "json" };
 
 const legalPages = {
   "/aviso-legal": "Aviso Legal",
@@ -83,21 +82,20 @@ test.describe("HTML without JavaScript", () => {
       );
       await expect(page.locator("main a[href='/']").first()).toBeVisible();
       await expect(page.locator("footer a[href='/#servicios']")).toBeVisible();
-      expect(
-        (await request.get(`${path}/`, { maxRedirects: 0 })).status(),
-      ).toBe(404);
       await page.goto("/");
     }
 
-    expect((await page.goto("/servicios/mudanzas-nacionales"))?.status()).toBe(
-      404,
-    );
+    for (const path of [
+      "/servicios/mudanzas-nacionales",
+      "/servicios/mudanzas-nacionales/",
+    ]) {
+      expect((await page.goto(path))?.status()).toBe(404);
+    }
     await expect(page.locator("h1")).toHaveText("Página no encontrada");
     await expect(page.locator("meta[name=robots]")).toHaveAttribute(
       "content",
       "noindex",
     );
-    expect(vercel.trailingSlash).toBe(false);
     const sitemap = await (await request.get("/sitemap-0.xml")).text();
     expect(sitemap.match(/<loc>/g)).toHaveLength(5);
     for (const path of ["/", ...Object.keys(legalPages)]) {

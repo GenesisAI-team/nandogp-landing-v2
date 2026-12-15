@@ -1,23 +1,24 @@
 import type { SEOData } from "./seo";
+import type { LocalityPath, NationalRoutePath, ServicePath } from "./sitePaths";
 
 interface CommercialPage {
   title: string;
-  seo: SEOData & { canonical: string };
+  seo: SEOData;
   summary: string;
   image: { src: `/${string}`; alt: string };
 }
 
 export interface ServicePage extends CommercialPage {
-  path: `/servicios/${string}/`;
+  path: ServicePath;
 }
 
 export interface LocalityPage extends CommercialPage {
-  path: `/mudanzas/${string}/`;
+  path: LocalityPath;
   locality: string;
 }
 
 export interface NationalRoutePage extends CommercialPage {
-  path: `/mudanzas-nacionales/pamplona-${string}/`;
+  path: NationalRoutePath;
   origin: "Pamplona";
   destination: string;
 }

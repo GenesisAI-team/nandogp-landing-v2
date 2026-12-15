@@ -4,24 +4,29 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import { BlockRenderer } from "../components/LegalBlockRenderer";
 import { LEGAL_CONTENT } from "../config/legalData";
 import { LEGAL_SEO } from "../config/seo";
+import { legalPaths } from "../config/sitePaths";
 import { WEBSITE_SCHEMA, getBreadcrumbSchema } from "../config/schema";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 
 export const getStaticPaths = (() =>
-  Object.entries(LEGAL_SEO).map(([legal, seo]) => ({
-    params: { legal },
-    props: { seo, data: LEGAL_CONTENT[legal as keyof typeof LEGAL_CONTENT] },
-  }))) satisfies GetStaticPaths;
+  Object.keys(legalPaths).map((key) => {
+    const legal = key as keyof typeof legalPaths;
+    return {
+      params: { legal },
+      props: {
+        path: legalPaths[legal],
+        seo: LEGAL_SEO[legal],
+        data: LEGAL_CONTENT[legal],
+      },
+    };
+  })) satisfies GetStaticPaths;
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-const { data, seo } = Astro.props;
-const schemas = [
-  WEBSITE_SCHEMA,
-  getBreadcrumbSchema(Astro.params.legal!, data.title),
-];
+const { data, path, seo } = Astro.props;
+const schemas = [WEBSITE_SCHEMA, getBreadcrumbSchema(path, data.title)];
 ---
 
-<SiteLayout seo={seo} schemas={schemas}>
+<SiteLayout path={path} seo={seo} schemas={schemas}>
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16">
     <a
       href="/"

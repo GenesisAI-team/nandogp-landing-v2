@@ -18,3 +18,4 @@ public
 src/types.ts
 src/components/GoogleRatingCard.tsx
 .astro-e2e
+.astro-route-fixtures
