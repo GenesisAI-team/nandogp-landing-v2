@@ -3,9 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { LegalSection } from "../types";
+import type { LegalDocType, LegalSection } from "../types";
 
-export const LEGAL_CONTENT: Record<string, LegalSection> = {
+export const LEGAL_CONTENT: Record<NonNullable<LegalDocType>, LegalSection> = {
   "aviso-legal": {
     title: "Aviso Legal",
     blocks: [

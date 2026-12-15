@@ -4,9 +4,12 @@
  */
 
 import React from "react";
-import { LegalBlock, TextSegment } from "../types";
+import type { LegalBlock, TextSegment } from "../types";
 
-function renderSegments(segments: TextSegment[], key?: string): React.ReactNode {
+function renderSegments(
+  segments: TextSegment[],
+  key?: string,
+): React.ReactNode {
   return segments.map((seg, i) => {
     if (seg.bold) {
       return <strong key={key ? `${key}-${i}` : i}>{seg.text}</strong>;
@@ -14,7 +17,9 @@ function renderSegments(segments: TextSegment[], key?: string): React.ReactNode 
     if (seg.italic) {
       return <em key={key ? `${key}-${i}` : i}>{seg.text}</em>;
     }
-    return <React.Fragment key={key ? `${key}-${i}` : i}>{seg.text}</React.Fragment>;
+    return (
+      <React.Fragment key={key ? `${key}-${i}` : i}>{seg.text}</React.Fragment>
+    );
   });
 }
 

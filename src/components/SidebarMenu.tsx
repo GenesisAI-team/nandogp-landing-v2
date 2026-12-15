@@ -3,12 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from "react";
-import { motion } from "motion/react";
-
 export default function SidebarMenu() {
-  const [isOpen, setIsOpen] = useState(false);
-
   return (
     <>
       {/* 
@@ -16,29 +11,24 @@ export default function SidebarMenu() {
         This stays completely fixed vertically on the right side of the screen as you scroll.
         It has beautiful high-impact design matching the poster.
       */}
-      <div 
+      <div
         id="side-menu-container"
         className="fixed right-0 top-0 h-lvh z-40 flex items-center justify-end select-none pointer-events-none opacity-80"
       >
         <div className="h-full flex items-center">
           {/* Vertical banner block */}
-          <motion.div 
-            initial={{ x: 100, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.8, type: "spring", stiffness: 100 }}
+          <div
+            data-reveal='{"x":100}'
+            data-reveal-options='{"duration":0.8,"type":"spring","stiffness":100}'
             className="pointer-events-auto shadow-2xl h-[50lvh] sm:h-[60lvh] w-8 sm:w-15 md:w-24 flex flex-col justify-between items-center py-8 rounded-l-3xl bg-brand-dark/5 border-l border-y border-brand-peach/20 glass-panel"
           >
-         
-
             {/* Vertical Branding text: NANDO-GP - hueco que mantiene el flex layout interno */}
-            <div 
+            <div
               id="vertical-branding-strip"
-              onClick={() => setIsOpen(!isOpen)}
-              className="flex-1 cursor-pointer py-4"
-              title="Click para ver contenido"
+              className="flex-1 py-4"
               aria-hidden="true"
             />
-          </motion.div>
+          </div>
         </div>
       </div>
 

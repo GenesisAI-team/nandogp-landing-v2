@@ -1,3 +1,5 @@
+import type { LegalDocType } from "../types";
+
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -6,25 +8,20 @@
 export interface SEOData {
   title: string;
   description: string;
-  canonical: string;
+  canonical?: string;
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
 }
 
 const BASE_URL = "https://www.transportesnandogp.com";
-const OG_IMAGE = `${BASE_URL}/og-nando-image.jpg`;
-
-const SITE_NAME = "NANDO-GP Mudanzas";
+const OG_IMAGE = `${BASE_URL}/Carrousel-Nando-1.webp`;
 
 export const SEO_HOME: SEOData = {
-  title: "NANDO-GP Mudanzas | Mudanzas y Transportes en toda España",
+  title: "Mudanzas en Pamplona y Navarra · NandoGP",
   description:
-    "Mudanzas en Navarra y toda España. Servicio profesional de mudanzas locales, nacionales, de oficina, portes express, embalaje y montaje de muebles. Presupuesto sin compromiso.",
+    "Organiza tu mudanza en Pamplona con NandoGP. Elige entre traslado de vivienda, portes y mudanzas nacionales y pide presupuesto según tus necesidades.",
   canonical: `${BASE_URL}/`,
-  ogTitle: `${SITE_NAME} | Mudanzas y Portes Express en toda España`,
-  ogDescription:
-    "Especialistas en mudanzas locales, nacionales y de oficina con embalaje profesional, portes express y montaje de muebles. Servicio asegurado en toda España.",
   ogImage: OG_IMAGE,
 };
 
@@ -56,17 +53,9 @@ export const SEO_COOKIES: SEOData = {
   canonical: `${BASE_URL}/cookies`,
 };
 
-export function getLegalSEO(slug: string): SEOData | null {
-  switch (slug) {
-    case "aviso-legal":
-      return SEO_AVISO_LEGAL;
-    case "privacidad":
-      return SEO_PRIVACIDAD;
-    case "terminos":
-      return SEO_TERMINOS;
-    case "cookies":
-      return SEO_COOKIES;
-    default:
-      return null;
-  }
-}
+export const LEGAL_SEO = {
+  "aviso-legal": SEO_AVISO_LEGAL,
+  privacidad: SEO_PRIVACIDAD,
+  terminos: SEO_TERMINOS,
+  cookies: SEO_COOKIES,
+} satisfies Record<NonNullable<LegalDocType>, SEOData>;

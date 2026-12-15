@@ -1,0 +1,18 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+
+<SiteLayout
+  notFound
+  seo={{
+    title: "Página no encontrada · NandoGP",
+    description: "La página solicitada no está disponible.",
+  }}
+>
+  <main class="mx-auto max-w-3xl px-6 pt-36 pb-20">
+    <h1 class="text-3xl font-bold">Página no encontrada</h1>
+    <a class="mt-5 inline-block underline" href="/">
+      Volver al inicio
+    </a>
+  </main>
+</SiteLayout>

@@ -4,7 +4,6 @@
  */
 
 import React from "react";
-import { motion } from "motion/react";
 import { Star, PenTool, ShieldCheck, ThumbsUp, MapPin } from "lucide-react";
 import { INITIAL_REVIEWS } from "../data";
 import { GOOGLE_REVIEWS } from "../config/googleReviews";
@@ -14,52 +13,51 @@ export default function Reviews() {
   const totalCount = INITIAL_REVIEWS.length;
 
   return (
-    <section 
-      id="opiniones" 
+    <section
+      id="opiniones"
       className="py-24 border-t border-brand-peach/10 relative overflow-hidden"
     >
       <div className="absolute top-[10%] left-[-15%] w-[45%] h-[45%] rounded-full bg-gradient-to-tr from-brand-brown/40 to-transparent blur-[140px] pointer-events-none" />
       <div className="absolute bottom-[10%] right-[-15%] w-[45%] h-[45%] rounded-full bg-gradient-to-br from-brand-terracotta/20 to-transparent blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
         {/* Header Block Scroll Trigger */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
-          
           <div className="lg:col-span-7 text-center flex flex-col items-center space-y-4 px-3">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
+            <div
+              data-reveal='{"y": 20.0}'
+              data-reveal-margin="-100px"
               className="inline-flex py-1 px-3 rounded-full bg-brand-brown/40 border border-brand-peach/15 text-[10px] font-mono tracking-widest text-brand-sand uppercase"
             >
               OPINIONES DE NUESTROS CLIENTES
-            </motion.div>
+            </div>
 
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
+            <h2
+              data-reveal='{"y": 20.0}'
+              data-reveal-margin="-100px"
               className="font-display font-semibold text-3xl sm:text-4xl text-brand-white leading-tight uppercase heading-on-bg"
             >
-              Conectados con <span className="text-brand-coral font-sans font-light">Reseñas de Google</span>
-            </motion.h2>
+              Conectados con{" "}
+              <span className="text-brand-coral font-sans font-light">
+                Reseñas de Google
+              </span>
+            </h2>
 
-            <motion.p
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
+            <p
+              data-reveal='{"y": 15.0}'
+              data-reveal-margin="-100px"
               className="text-[0.95rem] sm:text-base font-sans font-semibold max-w-xl text-on-bg"
             >
-              La transparencia es nuestro pilar fundamental. Aquí puede consultar las valoraciones reales importadas directamente de nuestro perfil de Google, así como redactar su propia valoración directamente en Google.
-            </motion.p>
+              La transparencia es nuestro pilar fundamental. Aquí puede
+              consultar las valoraciones reales importadas directamente de
+              nuestro perfil de Google, así como redactar su propia valoración
+              directamente en Google.
+            </p>
           </div>
 
           {/* Connected Google Badge Summary */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
+          <div
+            data-reveal='{"scale": 0.95}'
             className="lg:col-span-4 p-6 rounded-2xl bg-white shadow-md border border-gray-100 flex flex-col items-center justify-center space-y-3"
           >
             {/* Google Identity Logo & text */}
@@ -82,7 +80,9 @@ export default function Reviews() {
                   d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
                 />
               </svg>
-              <span className="font-sans font-bold text-xs tracking-widest text-gray-600 uppercase">Opiniones de Google</span>
+              <span className="font-sans font-bold text-xs tracking-widest text-gray-600 uppercase">
+                Opiniones de Google
+              </span>
             </div>
 
             {/* Stars summary */}
@@ -110,39 +110,44 @@ export default function Reviews() {
               <PenTool className="w-3.5 h-3.5 text-gray-900" />
               <span>Redactar Reseña</span>
             </a>
-          </motion.div>
-
+          </div>
         </div>
 
         {/* Reviews List Layout with staggered scroll animations */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {INITIAL_REVIEWS.map((review, rIndex) => {
             return (
-              <motion.div
+              <div
                 id={review.idAttribute}
                 key={review.id}
-                initial={{ opacity: 0, y: 35 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ type: "spring", stiffness: 300, damping: 20, mass: 0.6, delay: rIndex * 0.08 }}
+                data-reveal='{"y": 35.0}'
+                data-reveal-margin="-40px"
+                data-reveal-options={JSON.stringify({
+                  type: "spring",
+                  stiffness: 300,
+                  damping: 20,
+                  mass: 0.6,
+                  delay: rIndex * 0.08,
+                })}
                 className="p-6 rounded-2xl bg-white shadow-md border border-gray-100 flex flex-col justify-between hover:shadow-lg text-left relative"
               >
-                
                 {/* Header Details */}
                 <div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-3">
-                      <img 
-                        src={review.profilePhotoUrl} 
+                      <img
+                        src={review.profilePhotoUrl}
                         alt={review.authorName}
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="w-10 h-10 rounded-full object-cover border border-brand-peach/10 bg-brand-brown"
                       />
                       <div>
-                        <h4 className="text-xs font-bold text-gray-900 truncate max-w-[130px] sm:max-w-none">
+                        <h3 className="text-xs font-bold text-gray-900 truncate max-w-[130px] sm:max-w-none">
                           {review.authorName}
-                        </h4>
-                        <span className="text-[9px] text-[#4285F4] font-mono tracking-wider flex items-center space-x-1 uppercase mt-0.5">
+                        </h3>
+                        <span className="text-[9px] text-[#2457ad] font-mono tracking-wider flex items-center space-x-1 uppercase mt-0.5">
                           Google Review
                         </span>
                       </div>
@@ -161,11 +166,13 @@ export default function Reviews() {
                   {/* Stars block */}
                   <div className="flex space-x-1 text-amber-400 mt-4">
                     {Array.from({ length: 5 }).map((_, i) => (
-                      <Star 
-                        key={i} 
+                      <Star
+                        key={i}
                         className={`w-3.5 h-3.5 ${
-                          i < review.rating ? "fill-amber-400" : "text-brand-peach/20"
-                        }`} 
+                          i < review.rating
+                            ? "fill-amber-400"
+                            : "text-brand-peach/20"
+                        }`}
                       />
                     ))}
                   </div>
@@ -184,33 +191,36 @@ export default function Reviews() {
                     <span>Útil</span>
                   </div>
                 </div>
-
-              </motion.div>
+              </div>
             );
           })}
         </div>
 
         {/* Visual Badge Trust */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 1 }}
+        <div
+          data-reveal="{}"
+          data-reveal-options={JSON.stringify({ duration: 1 })}
           className="mt-12 flex flex-wrap justify-center items-center gap-3 text-xs text-brand-peach/40 uppercase font-mono "
         >
           <div className="flex items-center space-x-1">
             <LockBadge className="w-3 h-3 text-brand-coral" />
-            <span className="text-white text-[0.68rem] font-bold tracking-wider">Datos Encriptados</span>
+            <span className="text-white text-[0.68rem] font-bold tracking-wider">
+              Datos Encriptados
+            </span>
           </div>
           <div className="flex items-center space-x-1">
             <ShieldCheck className="w-3 h-3 text-brand-coral" />
-            <span className="text-white text-[0.68rem] font-bold tracking-wider">Reseñas 100% Reales</span>
+            <span className="text-white text-[0.68rem] font-bold tracking-wider">
+              Reseñas 100% Reales
+            </span>
           </div>
           <div className="flex items-center space-x-1">
             <MapPin className="w-3 h-3 text-brand-coral" />
-            <span className="text-white text-[0.68rem] font-bold tracking-wider">España Local de Confianza</span>
+            <span className="text-white text-[0.68rem] font-bold tracking-wider">
+              España Local de Confianza
+            </span>
           </div>
-        </motion.div>
-
+        </div>
       </div>
     </section>
   );

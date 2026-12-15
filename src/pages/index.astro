@@ -1,0 +1,77 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import HeroIsland from "../presentation/HeroIsland";
+import ServicesIsland from "../presentation/ServicesIsland";
+import FaqsIsland from "../presentation/FaqsIsland";
+import Reviews from "../components/Reviews";
+import ContactForm from "../components/ContactForm";
+import SectionTransition from "../components/SectionTransition";
+import SidebarMenu from "../components/SidebarMenu";
+import { SEO_HOME } from "../config/seo";
+import { HOMEPAGE_SCHEMA } from "../config/schema";
+import { FAQ_DATA, SERVICES_DATA } from "../data";
+---
+
+<SiteLayout seo={SEO_HOME} home schemas={HOMEPAGE_SCHEMA}>
+  <SidebarMenu />
+  <main data-motion-content>
+    <HeroIsland client:load />
+    <ServicesIsland client:visible />
+    <noscript>
+      <ul class="max-w-4xl mx-auto px-5 space-y-3">
+        {SERVICES_DATA.map(({ title, longDescription }) => (
+          <li>
+            <details>
+              <summary>{title}</summary>
+              <p>{longDescription}</p>
+            </details>
+          </li>
+        ))}
+      </ul>
+    </noscript>
+    <SectionTransition src="/Transition-1-No-bg.webp" />
+    <Reviews />
+    <SectionTransition src="/Transition-2-No-bg.webp" />
+    <FaqsIsland client:visible />
+    <noscript>
+      <div class="max-w-4xl mx-auto px-5 space-y-3">
+        {FAQ_DATA.map(({ question, answer }) => (
+          <details>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </noscript>
+    <SectionTransition src="/Transition-3-No-bg.webp" />
+    <ContactForm />
+  </main>
+</SiteLayout>
+
+<script>
+  import { animate, inView } from "motion";
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document
+      .querySelectorAll<HTMLElement>("[data-reveal]")
+      .forEach((element) => {
+        const { reveal, revealOptions, revealAmount, revealMargin } =
+          element.dataset;
+        const { x = 0, y = 0, scale = 1 } = JSON.parse(reveal ?? "{}");
+        inView(
+          element,
+          () => {
+            animate(
+              element,
+              { opacity: [0, 1], x: [x, 0], y: [y, 0], scale: [scale, 1] },
+              JSON.parse(revealOptions ?? "{}"),
+            );
+          },
+          {
+            amount: Number(revealAmount ?? 0),
+            margin: revealMargin as `${number}px` | undefined,
+          },
+        );
+      });
+  }
+</script>

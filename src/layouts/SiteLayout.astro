@@ -1,0 +1,118 @@
+---
+import "../index.css";
+import HeaderIsland from "../presentation/HeaderIsland";
+import Footer from "../components/Footer";
+import FloatingContact from "../components/FloatingContact";
+import type { SEOData } from "../config/seo";
+
+interface Props {
+  seo: SEOData;
+  home?: boolean;
+  notFound?: boolean;
+  schemas?: readonly object[];
+}
+const { seo, home = false, notFound = false, schemas = [] } = Astro.props;
+const gtmId = import.meta.env.VITE_GTM_ID?.trim();
+---
+
+<!doctype html>
+<html
+  lang="es"
+  data-ads-phone={import.meta.env.VITE_ADS_PHONE_SEND_TO}
+  data-ads-whatsapp={import.meta.env.VITE_ADS_WHATSAPP_SEND_TO}
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="NANDO-GP Mudanzas" />
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    {notFound ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={seo.canonical} />
+    )}
+    <meta property="og:title" content={seo.ogTitle ?? seo.title} />
+    <meta
+      property="og:description"
+      content={seo.ogDescription ?? seo.description}
+    />
+    {seo.canonical && <meta property="og:url" content={seo.canonical} />}
+    {seo.ogImage && <meta property="og:image" content={seo.ogImage} />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="icon"
+      href={
+        "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚚</text></svg>"
+      }
+    />
+    {schemas.map((schema) => (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(schema).replaceAll("<", "\\u003c")}
+      />
+    ))}
+    {gtmId && (
+      <>
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            window.dataLayer.push(arguments);
+          }
+          gtag("js", new Date());
+        </script>
+        <script
+          is:inline
+          async
+          src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`}
+        ></script>
+      </>
+    )}
+    <script>
+      import { observability } from "../infrastructure/browser-observability";
+      import { captureContactClick } from "../lib/googleAds";
+
+      observability.initialize({
+        enabled: import.meta.env.PUBLIC_ROLLBAR_ENABLED,
+        token: import.meta.env.PUBLIC_ROLLBAR_CLIENT_TOKEN,
+        environment: import.meta.env.PUBLIC_ROLLBAR_ENVIRONMENT,
+        version: import.meta.env.PUBLIC_ROLLBAR_CODE_VERSION,
+      });
+      window.addEventListener("error", () =>
+        observability.report("browser-error"),
+      );
+      window.addEventListener("unhandledrejection", () =>
+        observability.report("unhandled-rejection"),
+      );
+      document.addEventListener(
+        "click",
+        captureContactClick({
+          phone: document.documentElement.dataset.adsPhone,
+          whatsapp: document.documentElement.dataset.adsWhatsapp,
+        }),
+      );
+    </script>
+    <noscript>
+      <style is:inline>
+        [data-motion-content] [style*="opacity:0"],
+        [data-motion-content] [style*="opacity: 0"] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        [data-motion-content] button,
+        [aria-label="Abrir menú"] {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <div class="nando-bg min-h-screen text-brand-white font-sans selection:text-brand-white relative overflow-x-hidden">
+      <HeaderIsland home={home} client:load />
+      <slot />
+      <Footer home={home} />
+      <FloatingContact />
+    </div>
+  </body>
+</html>
