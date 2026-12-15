@@ -1,0 +1,52 @@
+---
+import { ArrowLeft, X } from "lucide-react";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { BlockRenderer } from "../components/LegalBlockRenderer";
+import { LEGAL_CONTENT } from "../config/legalData";
+import { LEGAL_SEO } from "../config/seo";
+import { WEBSITE_SCHEMA, getBreadcrumbSchema } from "../config/schema";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+
+export const getStaticPaths = (() =>
+  Object.entries(LEGAL_SEO).map(([legal, seo]) => ({
+    params: { legal },
+    props: { seo, data: LEGAL_CONTENT[legal as keyof typeof LEGAL_CONTENT] },
+  }))) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { data, seo } = Astro.props;
+const schemas = [
+  WEBSITE_SCHEMA,
+  getBreadcrumbSchema(Astro.params.legal!, data.title),
+];
+---
+
+<SiteLayout seo={seo} schemas={schemas}>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16">
+    <a
+      href="/"
+      class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-brand-peach hover:text-brand-white transition-colors mb-6"
+    >
+      <ArrowLeft className="w-4 h-4" /> Volver al inicio
+    </a>
+    <div class="max-w-3xl mx-auto rounded-2xl premium-card overflow-hidden flex flex-col max-h-[85vh]">
+      <div class="shrink-0 flex items-center justify-between px-6 py-5 border-b border-brand-peach/10">
+        <h1 class="font-display text-lg font-bold uppercase tracking-tight text-brand-white">
+          {data.title}
+        </h1>
+        <a
+          href="/"
+          aria-label="Volver al inicio"
+          class="p-2 rounded-lg text-brand-peach hover:text-brand-white hover:bg-brand-brown/50 transition-all cursor-pointer"
+        >
+          <X className="w-5 h-5" />
+        </a>
+      </div>
+      <div class="overflow-y-auto px-6 py-6 legal-sheet__content">
+        {data.blocks.map((block) => (
+          <BlockRenderer block={block} />
+        ))}
+      </div>
+    </div>
+  </main>
+</SiteLayout>

@@ -25,6 +25,61 @@ Operamos en toda España peninsular, con base logística en **Burlada (Navarra)*
 
 ---
 
-### Tecnología
+## Base Astro de GEN-73
 
-Este sitio está construido con **React + TypeScript**, estilizado con **Tailwind CSS** y animado con **Motion**. El backend ligero usa **Express** sobre **Vite**. El SEO y los datos estructurados (JSON-LD) están integrados nativamente para maximizar la visibilidad en buscadores y asistentes de IA.
+La web se compila a HTML estático con Astro, TypeScript strict y Tailwind CSS 4. El layout compartido sirve contenido, SEO y enlaces desde la primera respuesta. Hero y navegación móvil se hidratan al cargar. Servicios y FAQ se hidratan al entrar en el viewport. Las cuatro islas usan React y Motion. Las secciones de transición, reseñas y contacto se renderizan en el servidor y usan un script común de animación al entrar en vista. Teléfono y WhatsApp usan enlaces nativos.
+
+- `src/pages/` publica Home, los cuatro documentos legales y el documento de error 404. `src/layouts/SiteLayout.astro` comparte cabecera, pie, SEO y scripts de navegador.
+- `src/components/` contiene la presentación. `src/presentation/` monta las islas y aísla sus fallos. `src/config/` conserva datos y SEO. `pageContracts.ts` reserva las formas de datos para servicio, localidad y ruta nacional.
+- `src/application/` define el puerto y política de observabilidad. `src/infrastructure/` adapta Rollbar. Las piezas estáticas y los contratos de contenido carecen de reglas de dominio ejecutables separadas.
+- H1 dispone de una sola Home `/` y cuatro legales `/aviso-legal`, `/privacidad`, `/terminos` y `/cookies`. Los enlaces comerciales apuntan a las secciones `#inicio`, `#servicios`, `#opiniones`, `#faq` y `#contacto`. En las legales, las secciones enlazan a Home. Las 8 fichas de servicios pertenecen a H2, que también posee el hub nacional. Las localidades y rutas nacionales son de H3 y H4, respectivamente. Los contratos reservan las plantillas de datos y el formato de URL de la matriz. Al incorporarlas, verifica la normalización de esas rutas sin cambiar los cuatro canónicos legales.
+- Las salidas de contacto son `tel:+34605474930`, `https://wa.me/34605474930` y `mailto:nandogp.info@gmail.com`. Se conservan los enlaces de la ficha/reseñas, recursos de imagen y condiciones legales.
+- El sitemap se genera con las cinco páginas y Vercel redirige la URL anterior al índice. El dominio canónico sigue siendo `https://www.transportesnandogp.com`. La configuración versionada de Vercel selecciona Astro y el directorio `dist`, activa URLs limpias, normaliza la barra final y elimina la reescritura global. Astro Preview local devuelve 404 para la variante con barra de los legales; Vercel configura su redirección a la canónica. Verifica las redirecciones de barra final y el 404 en el Preview automático antes de aprobar.
+
+## Entorno y verificaciones
+
+Versiones fijadas para desarrollo y CI: Node **22.24.0** (`.node-version`), Corepack **0.36.0** y pnpm **10.34.10** (`packageManager`). Astro 7 requiere al menos Node 22.23.4. Usa un gestor de Node para activar 22.24.0 y prepara Corepack antes de instalar el proyecto.
+
+```sh
+npm install --global corepack@0.36.0
+corepack enable
+node --version
+corepack --version
+pnpm --version
+pnpm install --frozen-lockfile
+pnpm exec playwright install chromium
+pnpm verify
+```
+
+En el entorno Codex Cloud de GEN-73, los ejecutables ya disponibles de Node 22.24.0 y pnpm 10.34.10 están en `/workspace/.nando-tools/node_modules/.bin`. Anteponer ese directorio al `PATH` evita usar las versiones del fallback. Para una instalación offline, usar el mismo store de pnpm que la instalación original. Si Chromium está instalado en el sistema, fijar `PLAYWRIGHT_CHROMIUM_EXECUTABLE` y `CHROME_PATH` a su ruta para Playwright y Lighthouse, respectivamente. Los tests usan servidores temporales en loopback y bloquean solicitudes de medición externas.
+
+| Comando                                  | Verificación                                                                                                                               |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm format`, `pnpm lint`, `pnpm check` | Prettier, ESLint, Astro Check con TypeScript strict                                                                                        |
+| `pnpm test`, `pnpm test:coverage`        | Vitest y Testing Library, cobertura V8 en `coverage/`                                                                                      |
+| `pnpm test:mutation`                     | StrykerJS por responsabilidad, HTML/JSON en `reports/mutation/`                                                                            |
+| `pnpm build`, `pnpm test:e2e`            | Astro SSG, HTML y enlaces sin JS, 404, viewport e interacciones, captura de conversiones simuladas. Playwright adjunta capturas al informe |
+| `pnpm test:lighthouse`                   | Lighthouse CI local. Tres mediciones por URL y mediana para los umbrales. Informe en `reports/lighthouse/`                                 |
+
+Pre-commit ejecuta unitarios. Pre-push ejecuta `pnpm verify`. GitHub Actions lo repite para PR hacia `develop` y pushes sobre `develop`. Los umbrales funcionales son 100% V8 y 90% Stryker en aplicación y 80% V8 en lógica comprobable de infraestructura y presentación. El adaptador de Rollbar y el envío de Ads también tienen umbral Stryker de 80%. Las interacciones heredadas de las islas se validan por comportamiento en Playwright. Los datos, contratos y marcado estáticos carecen de mínimo de cobertura. Los informes indican alcance y pruebas ejecutadas, sin omitidas en la suite.
+
+## Medición y fallos
+
+Las variables públicas de Google Ads y GTM de GEN-59 conservan los nombres de `.env.example`. El layout carga una etiqueta GTM si tiene ID. La compilación de producción conserva el requisito de GTM y los dos identificadores de conversión. Un solo listener de clic mide los enlaces de contacto etiquetados, con un `send_to` por canal. Las pruebas usan etiquetas ficticias, sustituyen GTM con una respuesta local e impiden la navegación externa al medir.
+
+Rollbar se carga una vez y solo al activar `PUBLIC_ROLLBAR_ENABLED=true` y configurar las otras tres variables `PUBLIC_ROLLBAR_*`. Usar `development`, `preview` o `production` según el entorno, un token limitado `post_client_item` del proyecto dedicado y el SHA del commit como `PUBLIC_ROLLBAR_CODE_VERSION`. El navegador registra códigos de fallo estructurados, omite mensajes arbitrarios y elimina solicitudes, rutas, contexto personal y telemetría. Los fallos de render de islas tienen un enlace alternativo de teléfono.
+
+Antes de un evento real, el responsable debe confirmar el proyecto `nandogp-landing-v2`, las condiciones de privacidad, tratamiento, residencia y el token de navegador. Los tokens privados para una eventual carga de mapas se guardan únicamente como secretos de entorno de CI/Vercel. En una compilación autorizada, generar los mapas ocultos con `vite.build.sourcemap: "hidden"`, guardarlos como artefactos privados y retirarlos del directorio público antes de publicar. La versión registrada para los mapas deberá coincidir con el SHA exacto del bundle desplegado. H1 desactiva la publicación de mapas, usa mensajes controlados sin pilas de error y deja pendiente acordar un filtrado seguro de frames antes de validar simbolización. La validación real de Rollbar en Preview y las pruebas sobre un dispositivo físico requieren una intervención posterior.
+
+## Ramas de migración
+
+Crear una rama temporal por issue desde `origin/develop` actualizado y abrir la PR con destino explícito `develop`. El refspec del checkout puede limitarse a `main`; por eso se obtiene `develop` por nombre completo.
+
+```sh
+git fetch origin refs/heads/develop:refs/remotes/origin/develop
+git ls-remote origin refs/heads/develop
+git switch --no-track -c feat/GEN-73-astro-migration origin/develop
+git rev-parse HEAD origin/develop
+```
+
+`main` es la rama de producción. La integración final corresponde a H6 con autorización del responsable. En cada PR anotar issue, SHA de base y head, informes y validaciones pendientes.

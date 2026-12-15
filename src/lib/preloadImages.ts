@@ -33,13 +33,3 @@ function loadImage(src: string): Promise<boolean> {
 export function preloadImage(src: string): Promise<boolean> {
   return loadImage(src);
 }
-
-export function preloadImages(sources: string[]): Promise<Record<string, boolean>> {
-  return Promise.all(
-    sources.map(async (src) => [src, await loadImage(src)] as const),
-  ).then((entries) => Object.fromEntries(entries) as Record<string, boolean>);
-}
-
-export function isImagePreloaded(src: string): boolean {
-  return preloadCache.has(src);
-}

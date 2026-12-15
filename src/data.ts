@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { MovingService, GoogleReview, FAQItem } from "./types";
+import type { MovingService, GoogleReview, FAQItem } from "./types";
 
 export const SERVICES_DATA: MovingService[] = [
   {

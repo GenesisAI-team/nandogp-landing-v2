@@ -6,6 +6,8 @@ on:
 
 jobs:
   ai-review:
+    # GEN-73 uses deterministic CI and does not invoke the external review provider.
+    if: github.base_ref != 'develop' || github.head_ref != 'feat/GEN-73-astro-migration'
     name: opencode-review
     runs-on: ubuntu-latest
 

@@ -143,9 +143,9 @@ export default function GoogleRatingCard({
           href={writeReviewHref}
           target="_blank"
           rel="noopener noreferrer"
-          className={`relative z-10 ${preset.writeBtn} inline-flex items-center space-x-1 text-[#4285F4] font-bold cursor-pointer hover:underline`}
+          className={`relative z-10 ${preset.writeBtn} inline-flex items-center space-x-1 text-[#2457ad] font-bold cursor-pointer hover:underline`}
         >
-          <PenTool className={`${preset.writeIcon} text-[#4285F4]`} />
+          <PenTool className={`${preset.writeIcon} text-[#2457ad]`} />
           <span>Redactar Reseña</span>
         </a>
       )}

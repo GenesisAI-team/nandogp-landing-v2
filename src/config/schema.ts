@@ -13,8 +13,7 @@ export const WEBSITE_SCHEMA = {
   "@type": "WebSite",
   name: "NANDO-GP Mudanzas",
   url: BASE_URL,
-  description:
-    "Mudanzas baratas en Pamplona y Navarra. Portes express, montaje de muebles y vaciado de locales con presupuesto sin compromiso y precios competitivos en toda España.",
+  description: "Mudanzas en Pamplona y Navarra, portes y mudanzas nacionales.",
   inLanguage: "es",
 };
 
@@ -27,7 +26,7 @@ export const LOCAL_BUSINESS_SCHEMA = {
   telephone: "+34605474930",
   email: "nandogp.info@gmail.com",
   description:
-    "Mudanzas baratas en Pamplona y Navarra. Presupuesto sin compromiso con precios competitivos. Mudanzas locales, nacionales, portes express, montaje de muebles y vaciado de locales en toda España. Servicio asegurado con cobertura nacional.",
+    "Mudanzas locales y nacionales, portes, montaje de muebles y vaciado de locales.",
   address: {
     "@type": "PostalAddress",
     streetAddress: "C/ Mayor 15, 1.5",
@@ -41,7 +40,6 @@ export const LOCAL_BUSINESS_SCHEMA = {
     { "@type": "State", name: "Navarra" },
     { "@type": "Country", name: "ES" },
   ],
-  priceRange: "€€",
 };
 
 // ─── Service (x5) ─────────────────────────────────────
@@ -56,17 +54,6 @@ export const SERVICES_SCHEMA = SERVICES_DATA.map((service) => ({
     areaServed: "España",
   },
   areaServed: { "@type": "Country", name: "ES" },
-  offers: {
-    "@type": "Offer",
-    description:
-      "Presupuesto personalizado sin compromiso. Precio competitivo ajustado al volumen, distancia y servicios extra solicitados.",
-    priceSpecification: {
-      "@type": "PriceSpecification",
-      priceCurrency: "EUR",
-      description:
-        "Presupuesto económico adaptado a cada cliente. Solicite valoración gratis por WhatsApp.",
-    },
-  },
 }));
 
 // ─── FAQPage ──────────────────────────────────────────

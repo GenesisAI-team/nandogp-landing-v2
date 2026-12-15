@@ -3,16 +3,25 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useCallback, useRef } from "react";
+import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Truck, Wrench, Trash2, Package, Zap, CheckCircle2, ChevronDown, ShieldCheck } from "lucide-react";
+import {
+  Truck,
+  Wrench,
+  Trash2,
+  Package,
+  Zap,
+  CheckCircle2,
+  ChevronDown,
+  ShieldCheck,
+} from "lucide-react";
 import { SERVICES_DATA } from "../data";
 import { preloadImage } from "../lib/preloadImages";
 
-
-
 // Icon mapper helper
-const IconComponents: { [key: string]: React.ComponentType<{ className?: string }> } = {
+const IconComponents: {
+  [key: string]: React.ComponentType<{ className?: string }>;
+} = {
   Truck: Truck,
   Wrench: Wrench,
   Trash2: Trash2,
@@ -24,32 +33,7 @@ export default function Services() {
   const [activeTab, setActiveTab] = useState<string>(SERVICES_DATA[0].id);
   const [expandedCard, setExpandedCard] = useState<string | null>(null);
   const [closingInstantly, setClosingInstantly] = useState<string | null>(null);
-  const [readySources, setReadySources] = useState<Set<string>>(() => new Set());
   const requestedServiceRef = useRef<string>(SERVICES_DATA[0].id);
-
-  const markSourceReady = useCallback((src: string) => {
-    setReadySources((prev) => {
-      if (prev.has(src)) return prev;
-      const next = new Set(prev);
-      next.add(src);
-      return next;
-    });
-  }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    SERVICES_DATA.forEach((service) => {
-      preloadImage(service.bgImage).then(() => {
-        if (cancelled) return;
-        markSourceReady(service.bgImage);
-      });
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [markSourceReady]);
 
   const requestService = (serviceId: string) => {
     if (serviceId === requestedServiceRef.current) return;
@@ -60,22 +44,17 @@ export default function Services() {
     requestedServiceRef.current = serviceId;
 
     preloadImage(service.bgImage).then(() => {
-      markSourceReady(service.bgImage);
       if (requestedServiceRef.current !== serviceId) return;
       setActiveTab(serviceId);
     });
   };
 
-  const activeService = SERVICES_DATA.find((service) => service.id === activeTab);
-  const activeImageReady = activeService ? readySources.has(activeService.bgImage) : false;
-
   return (
-    <section 
-      id="servicios" 
+    <section
+      id="servicios"
       className="py-24 border-y border-brand-peach/10 relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
         {/* Section Header with nice scroll animations */}
         <div className="text-center max-w-3xl mx-auto mb-20 px-4">
           <motion.div
@@ -95,7 +74,10 @@ export default function Services() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="font-display font-bold text-4xl sm:text-5xl text-brand-white leading-tight uppercase heading-on-bg"
           >
-            Servicios <span className="text-brand-coral font-sans font-light">Especializados</span>
+            Servicios{" "}
+            <span className="text-brand-coral font-sans font-light">
+              Especializados
+            </span>
           </motion.h2>
 
           <motion.p
@@ -105,7 +87,9 @@ export default function Services() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-[0.95rem] sm:text-base mt-4 leading-relaxed font-sans font-semibold"
           >
-            Ofrecemos soluciones personalizadas y flexibles en mudanzas y transportes por toda España. Cuidado de inicio a fin garantizado con tarifas totalmente cerradas y transparentes.
+            Ofrecemos soluciones personalizadas y flexibles en mudanzas y
+            transportes por toda España. Cuidado de inicio a fin garantizado con
+            tarifas totalmente cerradas y transparentes.
           </motion.p>
         </div>
 
@@ -117,11 +101,18 @@ export default function Services() {
             return (
               <button
                 id={`service-tab-btn-${service.id}`}
+                aria-pressed={isSelected}
                 key={service.id}
                 onClick={() => requestService(service.id)}
+                onPointerEnter={() => {
+                  void preloadImage(service.bgImage);
+                }}
+                onFocus={() => {
+                  void preloadImage(service.bgImage);
+                }}
                 className={`flex-1 flex items-center justify-center space-x-2.5 py-3.5 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
-                  isSelected 
-                    ? "bg-gradient-to-r from-brand-terracotta to-brand-coral text-brand-white shadow-lg" 
+                  isSelected
+                    ? "bg-gradient-to-r from-brand-terracotta to-brand-coral text-brand-white shadow-lg"
                     : "text-brand-peach/70 hover:text-brand-white hover:bg-brand-brown/30"
                 }`}
               >
@@ -135,7 +126,7 @@ export default function Services() {
         {/* Dynamic Display selected item (Desktop version) */}
         <div className="hidden md:block max-w-5xl mx-auto min-h-[320px]">
           <AnimatePresence mode="wait">
-            {activeImageReady && SERVICES_DATA.filter(s => s.id === activeTab).map((service) => {
+            {SERVICES_DATA.filter((s) => s.id === activeTab).map((service) => {
               const Icon = IconComponents[service.iconName] || Truck;
               return (
                 <motion.div
@@ -172,7 +163,9 @@ export default function Services() {
                         {service.features.map((feature, i) => (
                           <div key={i} className="flex items-start space-x-2.5">
                             <CheckCircle2 className="w-4 h-4 text-brand-coral mt-0.5 shrink-0" />
-                            <span className="text-xs font-bold text-brand-white/90">{feature}</span>
+                            <span className="text-xs font-bold text-brand-white/90">
+                              {feature}
+                            </span>
                           </div>
                         ))}
                       </div>
@@ -181,20 +174,22 @@ export default function Services() {
 
                   {/* Right Side Image Layer */}
                   <div className="col-span-5 relative rounded-2xl overflow-hidden min-h-[300px] border border-brand-peach/10 shadow-inner group">
-                    <img 
-                      src={service.bgImage} 
+                    <img
+                      src={service.bgImage}
                       alt={service.title}
                       referrerPolicy="no-referrer"
                       decoding="async"
-                      loading="eager"
+                      loading="lazy"
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1000ms] group-hover:scale-105 saturate-75 contrast-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-brand-black/90 via-brand-black/20 to-transparent" />
-                    
+
                     {/* Tiny safety shield indicator */}
                     <div className="absolute bottom-4 right-4 flex items-center space-x-2.5 bg-brand-dark/90 px-3 py-1.5 rounded-lg border border-brand-peach/20">
                       <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                      <span className="text-[10px] text-brand-white font-mono uppercase tracking-wider">Servicio Asegurado</span>
+                      <span className="text-[10px] text-brand-white font-mono uppercase tracking-wider">
+                        Servicio Asegurado
+                      </span>
                     </div>
                   </div>
                 </motion.div>
@@ -239,8 +234,8 @@ export default function Services() {
                       <h3 className="bg-gradient-to-r from-brand-terracotta to-brand-coral bg-clip-text text-transparent uppercase ">
                         {service.title}
                       </h3>
-                     <p className="text-[0.65rem] text-brand-white font-mono tracking-wider uppercase">
-                         * NANDO-GP MUDANZAS ESPAÑA
+                      <p className="text-[0.65rem] text-brand-white font-mono tracking-wider uppercase">
+                        * NANDO-GP MUDANZAS ESPAÑA
                       </p>
                     </div>
                   </div>
@@ -265,7 +260,9 @@ export default function Services() {
                         panelExit: (instantId: string | null) => ({
                           height: 0,
                           opacity: 0,
-                          transition: { duration: instantId === service.id ? 0 : 0.3 },
+                          transition: {
+                            duration: instantId === service.id ? 0 : 0.3,
+                          },
                         }),
                       }}
                       transition={{ duration: 0.3 }}
@@ -274,8 +271,8 @@ export default function Services() {
                       <div className="p-5 space-y-5">
                         {/* Service Photo */}
                         <div className="relative h-40 rounded-xl overflow-hidden border border-brand-peach/10">
-                          <img 
-                            src={service.bgImage} 
+                          <img
+                            src={service.bgImage}
                             alt={service.title}
                             referrerPolicy="no-referrer"
                             decoding="async"
@@ -294,7 +291,9 @@ export default function Services() {
                           {service.features.map((feature, i) => (
                             <div key={i} className="flex items-start space-x-2">
                               <CheckCircle2 className="w-3.5 h-3.5 text-brand-coral mt-0.5 shrink-0" />
-                              <span className="text-[11px] font-bold text-brand-white/90">{feature}</span>
+                              <span className="text-[11px] font-bold text-brand-white/90">
+                                {feature}
+                              </span>
                             </div>
                           ))}
                         </div>
@@ -306,7 +305,6 @@ export default function Services() {
             );
           })}
         </div>
-
       </div>
     </section>
   );
