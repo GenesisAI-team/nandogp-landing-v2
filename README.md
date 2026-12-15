@@ -59,7 +59,7 @@ En el entorno Codex Cloud de GEN-73, los ejecutables ya disponibles de Node 22.2
 | `pnpm test`, `pnpm test:coverage`        | Vitest y Testing Library, cobertura V8 en `coverage/`                                                                                      |
 | `pnpm test:mutation`                     | StrykerJS por responsabilidad, HTML/JSON en `reports/mutation/`                                                                            |
 | `pnpm build`, `pnpm test:e2e`            | Astro SSG, HTML y enlaces sin JS, 404, viewport e interacciones, captura de conversiones simuladas. Playwright adjunta capturas al informe |
-| `pnpm test:lighthouse`                   | Lighthouse CI local, informe en `reports/lighthouse/`                                                                                      |
+| `pnpm test:lighthouse`                   | Lighthouse CI local. Tres mediciones por URL y mediana para los umbrales. Informe en `reports/lighthouse/`                                 |
 
 Pre-commit ejecuta unitarios. Pre-push ejecuta `pnpm verify`. GitHub Actions lo repite para PR hacia `develop` y pushes sobre `develop`. Los umbrales funcionales son 100% V8 y 90% Stryker en aplicación y 80% V8 en lógica comprobable de infraestructura y presentación. El adaptador de Rollbar y el envío de Ads también tienen umbral Stryker de 80%. Las interacciones heredadas de las islas se validan por comportamiento en Playwright. Los datos, contratos y marcado estáticos carecen de mínimo de cobertura. Los informes indican alcance y pruebas ejecutadas, sin omitidas en la suite.
 

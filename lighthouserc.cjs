@@ -7,8 +7,9 @@ module.exports = {
       url: ["/", "/aviso-legal", "/privacidad", "/terminos", "/cookies"].map(
         (path) => `http://127.0.0.1:4177${path}`,
       ),
-      numberOfRuns: 1,
+      numberOfRuns: 3,
       settings: {
+        onlyCategories: ["performance", "accessibility", "seo"],
         chromeFlags: "--no-sandbox",
         blockedUrlPatterns: [
           "*googletagmanager.com/*",
@@ -21,6 +22,7 @@ module.exports = {
       },
     },
     assert: {
+      aggregationMethod: "median",
       assertions: {
         "categories:performance": ["error", { minScore: 0.85 }],
         "categories:accessibility": ["error", { minScore: 0.9 }],
