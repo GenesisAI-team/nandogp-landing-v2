@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "lint": "eslint src tests *.config.*",
+    "lint": "eslint src tests *.config.* vercel.ts",
     "format": "prettier --check .",
     "check": "astro check",
     "test": "vitest run",

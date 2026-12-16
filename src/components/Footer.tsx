@@ -6,14 +6,15 @@
 import { ShieldCheck } from "lucide-react";
 import GoogleRatingCard from "./GoogleRatingCard";
 import { GOOGLE_REVIEWS } from "../config/googleReviews";
+import { legalPaths } from "../config/sitePaths";
 
 const PHONE_NUMBER = "+34 605 47 49 30";
 
 const LEGAL_LINKS = [
-  { label: "Aviso Legal", to: "/aviso-legal" },
-  { label: "Política de Privacidad", to: "/privacidad" },
-  { label: "Términos y Condiciones del Servicio", to: "/terminos" },
-  { label: "Política de Cookies", to: "/cookies" },
+  { label: "Aviso Legal", to: legalPaths["aviso-legal"] },
+  { label: "Política de Privacidad", to: legalPaths.privacidad },
+  { label: "Términos y Condiciones del Servicio", to: legalPaths.terminos },
+  { label: "Política de Cookies", to: legalPaths.cookies },
 ];
 
 export default function Footer({ home = false }: { home?: boolean }) {

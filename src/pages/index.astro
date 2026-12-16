@@ -12,7 +12,7 @@ import { HOMEPAGE_SCHEMA } from "../config/schema";
 import { FAQ_DATA, SERVICES_DATA } from "../data";
 ---
 
-<SiteLayout seo={SEO_HOME} home schemas={HOMEPAGE_SCHEMA}>
+<SiteLayout path="/" seo={SEO_HOME} home schemas={HOMEPAGE_SCHEMA}>
   <SidebarMenu />
   <main data-motion-content>
     <HeroIsland client:load />

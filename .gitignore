@@ -27,3 +27,4 @@ reports/
 playwright-report/
 test-results/
 .astro-e2e/
+.astro-route-fixtures/

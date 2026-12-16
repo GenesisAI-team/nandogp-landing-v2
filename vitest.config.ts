@@ -10,11 +10,18 @@ export default defineConfig({
       reporter: ["text", "html", "json-summary"],
       include: [
         "src/application/**/*.ts",
+        "src/config/sitePaths.ts",
         "src/infrastructure/**/*.ts",
         "src/lib/googleAds.ts",
         "src/presentation/IslandBoundary.tsx",
       ],
       thresholds: {
+        "src/config/sitePaths.ts": {
+          lines: 100,
+          statements: 100,
+          branches: 100,
+          functions: 100,
+        },
         "src/application/**": {
           lines: 100,
           statements: 100,

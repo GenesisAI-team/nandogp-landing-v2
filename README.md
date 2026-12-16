@@ -34,7 +34,14 @@ La web se compila a HTML estático con Astro, TypeScript strict y Tailwind CSS 4
 - `src/application/` define el puerto y política de observabilidad. `src/infrastructure/` adapta Rollbar. Las piezas estáticas y los contratos de contenido carecen de reglas de dominio ejecutables separadas.
 - H1 dispone de una sola Home `/` y cuatro legales `/aviso-legal`, `/privacidad`, `/terminos` y `/cookies`. Los enlaces comerciales apuntan a las secciones `#inicio`, `#servicios`, `#opiniones`, `#faq` y `#contacto`. En las legales, las secciones enlazan a Home. Las 8 fichas de servicios pertenecen a H2, que también posee el hub nacional. Las localidades y rutas nacionales son de H3 y H4, respectivamente. Los contratos reservan las plantillas de datos y el formato de URL de la matriz. Al incorporarlas, verifica la normalización de esas rutas sin cambiar los cuatro canónicos legales.
 - Las salidas de contacto son `tel:+34605474930`, `https://wa.me/34605474930` y `mailto:nandogp.info@gmail.com`. Se conservan los enlaces de la ficha/reseñas, recursos de imagen y condiciones legales.
-- El sitemap se genera con las cinco páginas y Vercel redirige la URL anterior al índice. El dominio canónico sigue siendo `https://www.transportesnandogp.com`. La configuración versionada de Vercel selecciona Astro y el directorio `dist`, activa URLs limpias, normaliza la barra final y elimina la reescritura global. Astro Preview local devuelve 404 para la variante con barra de los legales; Vercel configura su redirección a la canónica. Verifica las redirecciones de barra final y el 404 en el Preview automático antes de aprobar.
+
+## Rutas canónicas y sitemap
+
+[GEN-112](https://linear.app/genesisnavarra/issue/GEN-112) aplica la [matriz v1 de GEN-72](https://linear.app/genesisnavarra/issue/GEN-72). Home conserva `/`, las cuatro legales conservan su forma sin barra y las rutas comerciales aprobadas llevan barra final. Al prerenderizar una ruta comercial, registra su `path` de la matriz en `publishedCommercialPaths` y reutiliza ese valor para sus enlaces y en `SiteLayout`. El layout deriva el canonical y Open Graph del mismo valor que usa Astro para el sitemap y Vercel para las reglas HTTP. El build comprueba que el registro coincide con las páginas generadas y deja el 404 fuera del sitemap.
+
+Astro genera HTML estático en `dist`. `vercel.ts` genera reglas exactas para cada página registrada: canonical 200, variante de barra y URL con extensión HTML 308. Las solicitudes de páginas no publicadas quedan a cargo de la resolución estática y devuelven 404. `/sitemap.xml` redirige a `/sitemap-index.xml`. El build con `VERCEL_ENV=preview` añade `noindex` al HTML con el canonical en el dominio aprobado.
+
+`pnpm test:e2e` prueba las cinco páginas de H1 con el preview nativo de Astro. También compila fixtures en `.astro-route-fixtures` y comprueba 200/308/404 con las mismas reglas que genera la configuración de Vercel, servidas en loopback. El Preview automático de Vercel requiere una comprobación autenticada aparte.
 
 ## Entorno y verificaciones
 

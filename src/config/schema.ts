@@ -4,15 +4,14 @@
  */
 
 import { SERVICES_DATA, FAQ_DATA } from "../data";
-
-const BASE_URL = "https://www.transportesnandogp.com";
+import { canonicalUrl, siteOrigin, type LegalPath } from "./sitePaths";
 
 // ─── WebSite ───────────────────────────────────────────
 export const WEBSITE_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "NANDO-GP Mudanzas",
-  url: BASE_URL,
+  url: siteOrigin,
   description: "Mudanzas en Pamplona y Navarra, portes y mudanzas nacionales.",
   inLanguage: "es",
 };
@@ -22,7 +21,7 @@ export const LOCAL_BUSINESS_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "MovingCompany",
   name: "NANDO-GP Mudanzas",
-  url: BASE_URL,
+  url: siteOrigin,
   telephone: "+34605474930",
   email: "nandogp.info@gmail.com",
   description:
@@ -79,7 +78,7 @@ export const HOMEPAGE_SCHEMA = [
 ];
 
 // ─── BreadcrumbList (legal pages) ─────────────────────
-export function getBreadcrumbSchema(slug: string, label: string) {
+export function getBreadcrumbSchema(path: LegalPath, label: string) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -88,13 +87,13 @@ export function getBreadcrumbSchema(slug: string, label: string) {
         "@type": "ListItem",
         position: 1,
         name: "Inicio",
-        item: `${BASE_URL}/`,
+        item: canonicalUrl("/"),
       },
       {
         "@type": "ListItem",
         position: 2,
         name: label,
-        item: `${BASE_URL}/${slug}`,
+        item: canonicalUrl(path),
       },
     ],
   };
