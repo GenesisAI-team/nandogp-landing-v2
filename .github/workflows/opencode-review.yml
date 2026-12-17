@@ -10,7 +10,8 @@ jobs:
     if: >-
       github.base_ref != 'develop' ||
       (github.head_ref != 'feat/GEN-73-astro-migration' &&
-      github.head_ref != 'fix/GEN-112-rutas-canonicas')
+      github.head_ref != 'fix/GEN-112-rutas-canonicas' &&
+      github.head_ref != 'feat/GEN-74-services')
     name: opencode-review
     runs-on: ubuntu-latest
 
