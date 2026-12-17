@@ -1,3 +1,11 @@
+---
+interface Props {
+  whatsappLabel?: string;
+}
+
+const { whatsappLabel } = Astro.props;
+---
+
 <section
   aria-labelledby="service-contact-title"
   class="rounded-2xl bg-brand-brown p-6 sm:p-8"
@@ -6,7 +14,7 @@
     Pide un presupuesto para tu traslado
   </h2>
   <p class="mt-2 text-brand-sand">
-    Cuéntanos qué necesitas mover y las direcciones de recogida y entrega.
+    Cuéntanos qué necesitas y dónde se realizará el servicio.
   </p>
   <div class="mt-5 flex flex-wrap gap-3">
     <a
@@ -17,9 +25,10 @@
     </a>
     <a
       href="https://wa.me/34605474930"
+      aria-label={whatsappLabel && `${whatsappLabel} por WhatsApp`}
       class="inline-flex min-h-11 items-center rounded-lg border border-brand-peach px-4 text-brand-sand underline underline-offset-4 hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-sand"
     >
-      Escribir por WhatsApp
+      {whatsappLabel ?? "Escribir por WhatsApp"}
     </a>
     <a
       href="tel:+34605474930"

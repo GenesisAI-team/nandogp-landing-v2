@@ -55,11 +55,6 @@ test("retains the H1 URLs and returns 404 for unpublished routes", async ({
   }
 
   for (const path of [
-    "/servicios/mudanzas-especiales",
-    "/servicios/mudanzas-oficinas-empresas",
-    "/servicios/elevamuebles",
-    "/servicios/embalaje-y-montaje",
-    "/servicios/vaciado-pisos-locales",
     "/mudanzas/baranain",
     "/mudanzas-nacionales/pamplona-madrid",
     "/servicios/guardamuebles",

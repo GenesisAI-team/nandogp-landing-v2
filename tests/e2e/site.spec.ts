@@ -86,8 +86,8 @@ test.describe("HTML without JavaScript", () => {
     }
 
     for (const path of [
-      "/servicios/elevamuebles",
-      "/servicios/elevamuebles/",
+      "/servicios/guardamuebles",
+      "/servicios/guardamuebles/",
     ]) {
       expect((await page.goto(path))?.status()).toBe(404);
     }

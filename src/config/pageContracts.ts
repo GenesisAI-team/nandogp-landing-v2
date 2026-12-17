@@ -8,12 +8,15 @@ interface CommercialPage {
   image: { src: `/${string}`; alt: string };
 }
 
-export interface ServicePage extends CommercialPage {
+export type ServicePage = Omit<CommercialPage, "image"> & {
   path: ServicePath;
   intro: string;
-  quoteItems: readonly string[];
-  image: CommercialPage["image"] & { width: number; height: number };
-}
+  whatsappLabel?: string;
+  image?: CommercialPage["image"] & { width: number; height: number };
+} & (
+    | { detail: string; quoteItems?: never }
+    | { detail?: never; quoteItems: readonly string[] }
+  );
 
 export interface LocalityPage extends CommercialPage {
   path: LocalityPath;
