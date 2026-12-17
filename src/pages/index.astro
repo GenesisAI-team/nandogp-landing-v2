@@ -9,6 +9,7 @@ import SectionTransition from "../components/SectionTransition";
 import SidebarMenu from "../components/SidebarMenu";
 import { SEO_HOME } from "../config/seo";
 import { HOMEPAGE_SCHEMA } from "../config/schema";
+import { serviceIndexPath } from "../config/sitePaths";
 import { FAQ_DATA, SERVICES_DATA } from "../data";
 ---
 
@@ -29,6 +30,14 @@ import { FAQ_DATA, SERVICES_DATA } from "../data";
         ))}
       </ul>
     </noscript>
+    <div class="mx-auto flex max-w-4xl justify-center px-5 py-5">
+      <a
+        href={serviceIndexPath}
+        class="inline-flex min-h-11 items-center rounded-lg bg-brand-dark px-5 font-semibold text-brand-sand underline underline-offset-4 hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-sand"
+      >
+        Ver servicios de mudanzas
+      </a>
+    </div>
     <SectionTransition src="/Transition-1-No-bg.webp" />
     <Reviews />
     <SectionTransition src="/Transition-2-No-bg.webp" />

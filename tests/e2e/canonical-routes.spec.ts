@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
-import { fixturePaths } from "../fixtures/canonical-paths";
+import { fixturePaths, syntheticPaths } from "../fixtures/canonical-paths";
 
 const origin = "http://127.0.0.1:4178";
 const canonicalOrigin = "https://www.transportesnandogp.com";
-test("commercial fixture routes serve only the matrix canonical", async ({
+test("real and synthetic commercial routes serve only the matrix canonical", async ({
   request,
 }) => {
   const sitemap = await (await request.get(`${origin}/sitemap-0.xml`)).text();
@@ -14,19 +14,23 @@ test("commercial fixture routes serve only the matrix canonical", async ({
     expect(canonical.status(), path).toBe(200);
     const html = await canonical.text();
     expect(html).toContain(`rel="canonical" href="${canonicalOrigin}${path}"`);
-    expect(html).toContain(`id="fixture-link" href="${path}"`);
+    if (syntheticPaths.some((fixture) => fixture === path)) {
+      expect(html).toContain(`id="fixture-link" href="${path}"`);
+    }
     expect(html).toContain('name="robots" content="noindex"');
     expect(sitemap).toContain(`<loc>${canonicalOrigin}${path}</loc>`);
     expect(sitemap).not.toContain(
       `<loc>${canonicalOrigin}${path.slice(0, -1)}</loc>`,
     );
 
-    const variant = await request.get(
-      origin + path.slice(0, -1) + "?source=fixture",
-      { maxRedirects: 0 },
-    );
-    expect(variant.status(), path).toBe(308);
-    expect(variant.headers().location).toBe(path + "?source=fixture");
+    const stem = path.slice(0, -1);
+    for (const alias of [stem, `${stem}.html`]) {
+      const variant = await request.get(origin + alias + "?source=fixture", {
+        maxRedirects: 0,
+      });
+      expect(variant.status(), alias).toBe(308);
+      expect(variant.headers().location).toBe(path + "?source=fixture");
+    }
   }
 });
 
@@ -51,7 +55,6 @@ test("retains the H1 URLs and returns 404 for unpublished routes", async ({
   }
 
   for (const path of [
-    "/servicios/elevamuebles",
     "/mudanzas/baranain",
     "/mudanzas-nacionales/pamplona-madrid",
     "/servicios/guardamuebles",

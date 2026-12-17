@@ -41,6 +41,8 @@ La web se compila a HTML estático con Astro, TypeScript strict y Tailwind CSS 4
 
 Astro genera HTML estático en `dist`. `vercel.ts` genera reglas exactas para cada página registrada: canonical 200, variante de barra y URL con extensión HTML 308. Las solicitudes de páginas no publicadas quedan a cargo de la resolución estática y devuelven 404. `/sitemap.xml` redirige a `/sitemap-index.xml`. El build con `VERCEL_ENV=preview` añade `noindex` al HTML con el canonical en el dominio aprobado.
 
+H2 añade `/servicios/` y las ocho fichas de la matriz. `src/config/servicePages.ts` alimenta el índice, `getStaticPaths`, los enlaces entre fichas y el registro comercial. La llamada y WhatsApp usan los canales existentes y el enlace de presupuesto lleva a `/#contacto`. El hub nacional admite consultas por destino y las rutas individuales se incorporarán en H4 cuando estén validadas.
+
 `pnpm test:e2e` prueba las cinco páginas de H1 con el preview nativo de Astro. También compila fixtures en `.astro-route-fixtures` y comprueba 200/308/404 con las mismas reglas que genera la configuración de Vercel, servidas en loopback. El Preview automático de Vercel requiere una comprobación autenticada aparte.
 
 ## Entorno y verificaciones

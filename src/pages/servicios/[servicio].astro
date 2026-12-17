@@ -1,0 +1,102 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import ServiceContact from "../../components/ServiceContact.astro";
+import { WEBSITE_SCHEMA } from "../../config/schema";
+import { publishedServices } from "../../config/servicePages";
+import { canonicalUrl, serviceIndexPath } from "../../config/sitePaths";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+
+export const getStaticPaths = (() =>
+  publishedServices.map((service) => ({
+    params: { servicio: service.path.split("/")[2] },
+    props: { service },
+  }))) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { service } = Astro.props;
+const { path, title, seo, intro, detail, quoteItems, image, whatsappLabel } =
+  service;
+const relatedServices = publishedServices.filter(
+  (entry) => entry.path !== path,
+);
+const schemas = [
+  WEBSITE_SCHEMA,
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: title,
+    description: seo.description,
+    url: canonicalUrl(path),
+    provider: { "@type": "MovingCompany", name: "NANDO-GP Mudanzas" },
+  },
+];
+---
+
+<SiteLayout path={path} seo={seo} schemas={schemas} serviceCatalog>
+  <main class="mx-auto max-w-6xl px-4 pt-28 pb-16 sm:px-6">
+    <article class="premium-card space-y-8 rounded-3xl p-6 sm:p-10">
+      <a
+        class="inline-flex min-h-11 items-center rounded-sm text-brand-sand underline underline-offset-4 hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-sand"
+        href={serviceIndexPath}
+      >
+        Volver a servicios
+      </a>
+      <header class="max-w-3xl space-y-4">
+        <h1 class="font-display text-3xl font-bold text-brand-ivory sm:text-5xl">
+          {title}
+        </h1>
+        <p class="text-lg leading-relaxed text-brand-sand">{intro}</p>
+      </header>
+      <div
+        class:list={[
+          "grid items-start gap-8",
+          image && "md:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]",
+        ]}
+      >
+        {quoteItems ? (
+          <section aria-labelledby="quote-details">
+            <h2 id="quote-details" class="font-display text-2xl font-bold">
+              Qué indicar al pedir presupuesto
+            </h2>
+            <ul class="mt-4 list-disc space-y-3 ps-5 leading-relaxed text-brand-sand">
+              {quoteItems.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </section>
+        ) : (
+          <p class="max-w-3xl leading-relaxed text-brand-sand">{detail}</p>
+        )}
+        {image && (
+          <img
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            loading="lazy"
+            decoding="async"
+            class="h-auto w-full max-w-80 rounded-2xl"
+          />
+        )}
+      </div>
+      <ServiceContact whatsappLabel={whatsappLabel} />
+      <nav aria-labelledby="related-services">
+        <h2 id="related-services" class="font-display text-xl font-bold">
+          Otros servicios de mudanzas
+        </h2>
+        <ul class="mt-2 flex flex-wrap gap-x-6">
+          {relatedServices.map((entry) => (
+            <li>
+              <a
+                href={entry.path}
+                class="inline-flex min-h-11 items-center rounded-sm text-brand-sand underline underline-offset-4 hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-sand"
+              >
+                {entry.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </article>
+  </main>
+</SiteLayout>

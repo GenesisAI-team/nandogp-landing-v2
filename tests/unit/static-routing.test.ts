@@ -40,7 +40,7 @@ describe("static routing", () => {
     ]);
   });
 
-  it("exposes only the current H1 pages in the Vercel configuration", async () => {
+  it("exposes H1 and only the approved H2 index and eight services in the Vercel configuration", async () => {
     const { config } = await import("../../vercel");
     expect(config.routes).toEqual([
       ...staticRoutes([
@@ -49,6 +49,15 @@ describe("static routing", () => {
         "/privacidad",
         "/terminos",
         "/cookies",
+        "/servicios/",
+        "/servicios/portes-y-pequenas-mudanzas/",
+        "/servicios/mudanzas-particulares/",
+        "/servicios/mudanzas-nacionales/",
+        "/servicios/mudanzas-especiales/",
+        "/servicios/mudanzas-oficinas-empresas/",
+        "/servicios/elevamuebles/",
+        "/servicios/embalaje-y-montaje/",
+        "/servicios/vaciado-pisos-locales/",
       ]),
       { handle: "filesystem" },
     ]);
