@@ -1,5 +1,5 @@
 import { siteConfig } from "../../astro.config.mjs";
-import { fixturePaths } from "./canonical-paths.ts";
+import { fixturePaths, syntheticPaths } from "./canonical-paths.ts";
 
 const config = siteConfig(fixturePaths);
 export default {
@@ -11,7 +11,7 @@ export default {
       name: "gen-112-fixtures",
       hooks: {
         "astro:config:setup": ({ injectRoute }) => {
-          for (const path of fixturePaths) {
+          for (const path of syntheticPaths) {
             injectRoute({
               pattern: path,
               entrypoint: "./tests/fixtures/canonical.astro",

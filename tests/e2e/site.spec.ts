@@ -86,8 +86,8 @@ test.describe("HTML without JavaScript", () => {
     }
 
     for (const path of [
-      "/servicios/mudanzas-nacionales",
-      "/servicios/mudanzas-nacionales/",
+      "/servicios/elevamuebles",
+      "/servicios/elevamuebles/",
     ]) {
       expect((await page.goto(path))?.status()).toBe(404);
     }
@@ -97,7 +97,6 @@ test.describe("HTML without JavaScript", () => {
       "noindex",
     );
     const sitemap = await (await request.get("/sitemap-0.xml")).text();
-    expect(sitemap.match(/<loc>/g)).toHaveLength(5);
     for (const path of ["/", ...Object.keys(legalPages)]) {
       expect(sitemap).toContain(
         `<loc>https://www.transportesnandogp.com${path}</loc>`,

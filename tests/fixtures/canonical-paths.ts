@@ -1,9 +1,9 @@
-import type { CommercialPath } from "../../src/config/sitePaths";
+import {
+  publishedCommercialPaths,
+  type CommercialPath,
+} from "../../src/config/sitePaths.ts";
 
-export const fixturePaths = [
-  "/servicios/",
-  "/servicios/portes-y-pequenas-mudanzas/",
-  "/servicios/mudanzas-nacionales/",
+export const syntheticPaths = [
   "/mudanzas/",
   "/mudanzas/burlada/",
   "/mudanzas-nacionales/pamplona-vitoria-gasteiz/",
@@ -11,3 +11,5 @@ export const fixturePaths = [
   "/contacto/",
   "/mudanzas-economicas/",
 ] as const satisfies readonly CommercialPath[];
+
+export const fixturePaths = [...publishedCommercialPaths, ...syntheticPaths];

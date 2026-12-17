@@ -17,7 +17,13 @@ const LEGAL_LINKS = [
   { label: "Política de Cookies", to: legalPaths.cookies },
 ];
 
-export default function Footer({ home = false }: { home?: boolean }) {
+export default function Footer({
+  home = false,
+  serviceCatalog = false,
+}: {
+  home?: boolean;
+  serviceCatalog?: boolean;
+}) {
   return (
     <footer className="bg-brand-black border-t border-brand-peach/10 py-16 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -30,16 +36,19 @@ export default function Footer({ home = false }: { home?: boolean }) {
                 -GP
               </span>
             </span>
-            <p className="text-xs text-brand-peach/75 max-w-sm leading-relaxed font-sans">
-              Líderes en servicios de transporte y logística integral en España.
-              Llevamos su hogar, oficina, o bulto express a destino velando por
-              la absoluta seguridad de cada componente.
-            </p>
-
-            <div className="flex items-center space-x-2 text-xs font-mono text-brand-sand">
-              <ShieldCheck className="w-4 h-4 text-brand-coral" />
-              <span>Empresa Certificada y Asegurada</span>
-            </div>
+            {!serviceCatalog && (
+              <>
+                <p className="text-xs text-brand-peach/75 max-w-sm leading-relaxed font-sans">
+                  Líderes en servicios de transporte y logística integral en
+                  España. Llevamos su hogar, oficina, o bulto express a destino
+                  velando por la absoluta seguridad de cada componente.
+                </p>
+                <div className="flex items-center space-x-2 text-xs font-mono text-brand-sand">
+                  <ShieldCheck className="w-4 h-4 text-brand-coral" />
+                  <span>Empresa Certificada y Asegurada</span>
+                </div>
+              </>
+            )}
           </div>
 
           {/* Links Column */}

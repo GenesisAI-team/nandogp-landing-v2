@@ -1,4 +1,5 @@
 import type { LegalDocType } from "../types";
+import { publishedServices } from "./servicePages.ts";
 
 export type ServicePath = `/servicios/${string}/`;
 export type LocalityPath = `/mudanzas/${string}/`;
@@ -28,8 +29,13 @@ export const legalPaths = {
 
 export const h1Paths = ["/", ...Object.values(legalPaths)] as const;
 
+export const serviceIndexPath = "/servicios/";
+
 // Add an approved path here in the same change that prerenders its page.
-export const publishedCommercialPaths: readonly CommercialPath[] = [];
+export const publishedCommercialPaths: readonly CommercialPath[] = [
+  serviceIndexPath,
+  ...publishedServices.map(({ path }) => path),
+];
 
 export function canonicalUrl(path: SitePath) {
   return siteOrigin + path;

@@ -40,7 +40,7 @@ describe("static routing", () => {
     ]);
   });
 
-  it("exposes only the current H1 pages in the Vercel configuration", async () => {
+  it("exposes H1 and the four approved H2 pages in the Vercel configuration", async () => {
     const { config } = await import("../../vercel");
     expect(config.routes).toEqual([
       ...staticRoutes([
@@ -49,6 +49,10 @@ describe("static routing", () => {
         "/privacidad",
         "/terminos",
         "/cookies",
+        "/servicios/",
+        "/servicios/portes-y-pequenas-mudanzas/",
+        "/servicios/mudanzas-particulares/",
+        "/servicios/mudanzas-nacionales/",
       ]),
       { handle: "filesystem" },
     ]);

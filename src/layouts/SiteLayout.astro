@@ -9,9 +9,17 @@ import { canonicalUrl, type SitePath } from "../config/sitePaths";
 type Props = {
   seo: SEOData;
   home?: boolean;
+  serviceCatalog?: boolean;
   schemas?: readonly object[];
 } & ({ path: SitePath; notFound?: never } | { notFound: true; path?: never });
-const { seo, home = false, notFound = false, path, schemas = [] } = Astro.props;
+const {
+  seo,
+  home = false,
+  notFound = false,
+  path,
+  schemas = [],
+  serviceCatalog = false,
+} = Astro.props;
 const canonical = path && canonicalUrl(path);
 const noindex = notFound || process.env.VERCEL_ENV === "preview";
 const gtmId = import.meta.env.VITE_GTM_ID?.trim();
@@ -111,7 +119,7 @@ const gtmId = import.meta.env.VITE_GTM_ID?.trim();
     <div class="nando-bg min-h-screen text-brand-white font-sans selection:text-brand-white relative overflow-x-hidden">
       <HeaderIsland home={home} client:load />
       <slot />
-      <Footer home={home} />
+      <Footer home={home} serviceCatalog={serviceCatalog} />
       <FloatingContact />
     </div>
   </body>
