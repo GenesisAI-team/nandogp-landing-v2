@@ -6,6 +6,7 @@ import {
 } from "../../src/infrastructure/static-routing";
 
 import { localityMatrix } from "../fixtures/locality-matrix";
+import { nationalRouteMatrix } from "../fixtures/national-route-matrix";
 
 describe("static routing", () => {
   it("generates exact rules for published pages and their duplicate paths", () => {
@@ -42,7 +43,7 @@ describe("static routing", () => {
     ]);
   });
 
-  it("exposes H1, H2 and the approved localities in the Vercel configuration", async () => {
+  it("exposes Home, legal pages, services and approved local and national routes in the Vercel configuration", async () => {
     const { config } = await import("../../vercel");
     expect(config.routes).toEqual([
       ...staticRoutes([
@@ -61,6 +62,7 @@ describe("static routing", () => {
         "/servicios/embalaje-y-montaje/",
         "/servicios/vaciado-pisos-locales/",
         ...localityMatrix.map(({ path }) => path),
+        ...nationalRouteMatrix.map(({ path }) => path),
       ]),
       { handle: "filesystem" },
     ]);

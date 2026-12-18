@@ -58,7 +58,8 @@ test("retains the H1 URLs and returns 404 for unpublished routes", async ({
     "/mudanzas/pamplona",
     "/mudanzas/zizur-mayor",
     "/mudanzas/zizur-menor",
-    "/mudanzas-nacionales/pamplona-madrid",
+    "/mudanzas-nacionales/madrid-pamplona",
+    "/mudanzas-nacionales/pamplona-donostia",
     "/servicios/guardamuebles",
     "/ruta-inexistente",
   ]) {
