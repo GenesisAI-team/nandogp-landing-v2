@@ -7,6 +7,7 @@ import Reviews from "../components/Reviews";
 import ContactForm from "../components/ContactForm";
 import SectionTransition from "../components/SectionTransition";
 import SidebarMenu from "../components/SidebarMenu";
+import { localityIndex } from "../config/localityPages";
 import { SEO_HOME } from "../config/seo";
 import { HOMEPAGE_SCHEMA } from "../config/schema";
 import { serviceIndexPath } from "../config/sitePaths";
@@ -30,12 +31,18 @@ import { FAQ_DATA, SERVICES_DATA } from "../data";
         ))}
       </ul>
     </noscript>
-    <div class="mx-auto flex max-w-4xl justify-center px-5 py-5">
+    <div class="mx-auto flex max-w-4xl flex-wrap justify-center gap-3 px-5 py-5">
       <a
         href={serviceIndexPath}
         class="inline-flex min-h-11 items-center rounded-lg bg-brand-dark px-5 font-semibold text-brand-sand underline underline-offset-4 hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-sand"
       >
         Ver servicios de mudanzas
+      </a>
+      <a
+        href={localityIndex.path}
+        class="inline-flex min-h-11 items-center rounded-lg bg-brand-dark px-5 font-semibold text-brand-sand underline underline-offset-4 hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-sand"
+      >
+        Ver zonas de mudanzas
       </a>
     </div>
     <SectionTransition src="/Transition-1-No-bg.webp" />

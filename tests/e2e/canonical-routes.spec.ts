@@ -55,7 +55,9 @@ test("retains the H1 URLs and returns 404 for unpublished routes", async ({
   }
 
   for (const path of [
-    "/mudanzas/baranain",
+    "/mudanzas/pamplona",
+    "/mudanzas/zizur-mayor",
+    "/mudanzas/zizur-menor",
     "/mudanzas-nacionales/pamplona-madrid",
     "/servicios/guardamuebles",
     "/ruta-inexistente",

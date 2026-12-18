@@ -121,7 +121,9 @@ test("links from Home to the eight services and existing contact without JavaScr
   await expectContactLinks(page, "Escribir por WhatsApp");
 
   const sitemap = await (await request.get("/sitemap-0.xml")).text();
-  expect(sitemap.match(/<loc>/g)).toHaveLength(14);
+  expect(
+    sitemap.match(/<loc>https:\/\/www\.transportesnandogp\.com\/servicios\//g),
+  ).toHaveLength(9);
   for (const path of [
     serviceIndex,
     ...services.map((service) => service.path),

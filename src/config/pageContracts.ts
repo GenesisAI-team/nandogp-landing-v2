@@ -18,9 +18,11 @@ export type ServicePage = Omit<CommercialPage, "image"> & {
     | { detail?: never; quoteItems: readonly string[] }
   );
 
-export interface LocalityPage extends CommercialPage {
+export interface LocalityPage extends Pick<CommercialPage, "title" | "seo"> {
   path: LocalityPath;
   locality: string;
+  preparation: { heading: string; detail: string };
+  services: readonly ServicePath[];
 }
 
 export interface NationalRoutePage extends CommercialPage {
