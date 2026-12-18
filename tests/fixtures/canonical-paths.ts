@@ -4,8 +4,6 @@ import {
 } from "../../src/config/sitePaths.ts";
 
 export const syntheticPaths = [
-  "/mudanzas/",
-  "/mudanzas/burlada/",
   "/mudanzas-nacionales/pamplona-vitoria-gasteiz/",
   "/sobre-nosotros/",
   "/contacto/",

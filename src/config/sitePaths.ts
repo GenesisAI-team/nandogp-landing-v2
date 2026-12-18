@@ -1,4 +1,5 @@
 import type { LegalDocType } from "../types";
+import { localityIndex, publishedLocalities } from "./localityPages.ts";
 import { publishedServices } from "./servicePages.ts";
 
 export type ServicePath = `/servicios/${string}/`;
@@ -35,6 +36,8 @@ export const serviceIndexPath = "/servicios/";
 export const publishedCommercialPaths: readonly CommercialPath[] = [
   serviceIndexPath,
   ...publishedServices.map(({ path }) => path),
+  localityIndex.path,
+  ...publishedLocalities.map(({ path }) => path),
 ];
 
 export function canonicalUrl(path: SitePath) {

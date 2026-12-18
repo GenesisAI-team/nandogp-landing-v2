@@ -1,12 +1,23 @@
+const {
+  localityIndex,
+  publishedLocalities,
+} = require("./src/config/localityPages.ts");
+
 module.exports = {
   ci: {
     collect: {
       startServerCommand:
         "pnpm preview --host 127.0.0.1 --port 4177 --ignore-lock",
       startServerReadyPattern: "127.0.0.1:4177",
-      url: ["/", "/aviso-legal", "/privacidad", "/terminos", "/cookies"].map(
-        (path) => `http://127.0.0.1:4177${path}`,
-      ),
+      url: [
+        "/",
+        "/aviso-legal",
+        "/privacidad",
+        "/terminos",
+        "/cookies",
+        localityIndex.path,
+        ...publishedLocalities.map(({ path }) => path),
+      ].map((path) => `http://127.0.0.1:4177${path}`),
       numberOfRuns: 3,
       settings: {
         onlyCategories: ["performance", "accessibility", "seo"],

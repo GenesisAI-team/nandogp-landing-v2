@@ -45,6 +45,30 @@ H2 añade `/servicios/` y las ocho fichas de la matriz. `src/config/servicePages
 
 `pnpm test:e2e` prueba las cinco páginas de H1 con el preview nativo de Astro. También compila fixtures en `.astro-route-fixtures` y comprueba 200/308/404 con las mismas reglas que genera la configuración de Vercel, servidas en loopback. El Preview automático de Vercel requiere una comprobación autenticada aparte.
 
+## Cobertura local de GEN-75
+
+`src/config/localityPages.ts` contiene el índice `/mudanzas/` y las fichas con el contrato `LocalityPage`. La Home enlaza al índice. Cada ficha vuelve al índice y enlaza los servicios pertinentes y los canales oficiales. La [matriz GEN-72](https://linear.app/genesisnavarra/issue/GEN-72) fija H1, título SEO, descripción y URL. Lighthouse incluye el índice y las 15 fichas.
+
+Génesis confirmó que NandoGP presta servicio en cada localidad de la tabla el 17/12/2026. En esa misma confirmación acordó usar únicamente «Zizur», con la URL `/mudanzas/zizur/`. Las fichas piden detalles comprobables del traslado. Para las quince queda pendiente documentar un dato logístico propio con fuente y fecha y, en fase visual, registrar cualquier foto local autorizada con su permiso, procedencia y alt. [Confirmación de cobertura en GEN-75](https://linear.app/genesisnavarra/issue/GEN-75)
+
+| Localidad con cobertura confirmada | Dato que se solicita para valorar el traslado |
+| ---------------------------------- | --------------------------------------------- |
+| Burlada                            | Comprueba la carga en ambos portales          |
+| Barañáin                           | Mide el mueble y la cabina                    |
+| Zizur                              | Identifica los dos puntos del traslado        |
+| Sarriguren                         | Coordina la entrega de llaves                 |
+| Mutilva                            | Separa el inventario por espacios             |
+| Ansoáin                            | Distingue las piezas sueltas del resto        |
+| Berriozar                          | Revisa el giro más estrecho                   |
+| Villava                            | Describe el recorrido desde el portal         |
+| Noáin                              | Indica quién facilita el acceso y a qué hora  |
+| Huarte                             | Marca lo que necesita protección              |
+| Beriáin                            | Calcula el volumen por tipos de bulto         |
+| Orcoyen                            | Organiza la recogida por plantas              |
+| Ártica                             | Consulta una alternativa a la escalera        |
+| Gorraiz                            | Incluye las piezas de exterior                |
+| Esquíroz                           | Precisa la entrada de recogida                |
+
 ## Entorno y verificaciones
 
 Versiones fijadas para desarrollo y CI: Node **22.24.0** (`.node-version`), Corepack **0.36.0** y pnpm **10.34.10** (`packageManager`). Astro 7 requiere al menos Node 22.23.4. Usa un gestor de Node para activar 22.24.0 y prepara Corepack antes de instalar el proyecto.

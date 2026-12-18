@@ -5,6 +5,8 @@ import {
   validateBuiltPaths,
 } from "../../src/infrastructure/static-routing";
 
+import { localityMatrix } from "../fixtures/locality-matrix";
+
 describe("static routing", () => {
   it("generates exact rules for published pages and their duplicate paths", () => {
     expect(staticRoutes(["/", "/privacidad", "/mudanzas/burlada/"])).toEqual([
@@ -40,7 +42,7 @@ describe("static routing", () => {
     ]);
   });
 
-  it("exposes H1 and only the approved H2 index and eight services in the Vercel configuration", async () => {
+  it("exposes H1, H2 and the approved localities in the Vercel configuration", async () => {
     const { config } = await import("../../vercel");
     expect(config.routes).toEqual([
       ...staticRoutes([
@@ -58,6 +60,7 @@ describe("static routing", () => {
         "/servicios/elevamuebles/",
         "/servicios/embalaje-y-montaje/",
         "/servicios/vaciado-pisos-locales/",
+        ...localityMatrix.map(({ path }) => path),
       ]),
       { handle: "filesystem" },
     ]);
