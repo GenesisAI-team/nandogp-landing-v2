@@ -1,8 +1,9 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import ServiceContact from "../../components/ServiceContact.astro";
+import { publishedNationalRoutes } from "../../config/nationalRoutePages";
 import { WEBSITE_SCHEMA } from "../../config/schema";
-import { publishedServices } from "../../config/servicePages";
+import { nationalHubPath, publishedServices } from "../../config/servicePages";
 import { canonicalUrl, serviceIndexPath } from "../../config/sitePaths";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 
@@ -80,6 +81,25 @@ const schemas = [
         )}
       </div>
       <ServiceContact whatsappLabel={whatsappLabel} />
+      {path === nationalHubPath && (
+        <nav aria-labelledby="national-destinations">
+          <h2 id="national-destinations" class="font-display text-xl font-bold">
+            Destinos desde Pamplona
+          </h2>
+          <ul class="mt-2 grid gap-x-6 sm:grid-cols-3">
+            {publishedNationalRoutes.map(({ path, destination }) => (
+              <li>
+                <a
+                  href={path}
+                  class="inline-flex min-h-11 items-center rounded-sm text-brand-sand underline underline-offset-4 hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-sand"
+                >
+                  {destination}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
       <nav aria-labelledby="related-services">
         <h2 id="related-services" class="font-display text-xl font-bold">
           Otros servicios de mudanzas

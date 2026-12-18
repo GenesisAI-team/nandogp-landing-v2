@@ -1,5 +1,7 @@
 import type { ServicePage } from "./pageContracts";
 
+export const nationalHubPath = "/servicios/mudanzas-nacionales/";
+
 export const publishedServices: readonly ServicePage[] = [
   {
     path: "/servicios/portes-y-pequenas-mudanzas/",
@@ -50,7 +52,7 @@ export const publishedServices: readonly ServicePage[] = [
     },
   },
   {
-    path: "/servicios/mudanzas-nacionales/",
+    path: nationalHubPath,
     title: "Mudanzas nacionales desde Pamplona",
     seo: {
       title: "Mudanzas nacionales desde Pamplona · NandoGP",

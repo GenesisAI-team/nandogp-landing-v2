@@ -25,8 +25,12 @@ export interface LocalityPage extends Pick<CommercialPage, "title" | "seo"> {
   services: readonly ServicePath[];
 }
 
-export interface NationalRoutePage extends CommercialPage {
+export interface NationalRoutePage extends Pick<
+  CommercialPage,
+  "title" | "seo"
+> {
   path: NationalRoutePath;
   origin: "Pamplona";
   destination: string;
+  preparation: { heading: string; detail: string };
 }
