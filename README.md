@@ -41,7 +41,7 @@ La web se compila a HTML estático con Astro, TypeScript strict y Tailwind CSS 4
 
 Astro genera HTML estático en `dist`. `vercel.ts` genera reglas exactas para cada página registrada: canonical 200, variante de barra y URL con extensión HTML 308. Las solicitudes de páginas no publicadas quedan a cargo de la resolución estática y devuelven 404. `/sitemap.xml` redirige a `/sitemap-index.xml`. El build con `VERCEL_ENV=preview` añade `noindex` al HTML con el canonical en el dominio aprobado.
 
-H2 añade `/servicios/` y las ocho fichas de la matriz. `src/config/servicePages.ts` alimenta el índice, `getStaticPaths`, los enlaces entre fichas y el registro comercial. La llamada y WhatsApp usan los canales existentes y el enlace de presupuesto lleva a `/#contacto`.
+H2 añade `/servicios/` y las ocho fichas de la matriz. `src/config/servicePages.ts` alimenta el índice, `getStaticPaths`, los enlaces entre fichas y el registro comercial. La llamada y WhatsApp usan los canales existentes y GEN-77 dirige el enlace de presupuesto a `/contacto/`.
 
 H4 conecta el hub existente `/servicios/mudanzas-nacionales/` con las 15 fichas estáticas de [GEN-72](https://linear.app/genesisnavarra/issue/GEN-72). `src/config/nationalRoutePages.ts` alimenta el hub, `getStaticPaths` y el registro comercial. Cada ficha enlaza de vuelta al hub y reutiliza los canales de presupuesto existentes. Donostia aparece en la ficha canónica de San Sebastián.
 
@@ -72,6 +72,14 @@ Génesis confirmó que NandoGP presta servicio en cada localidad de la tabla el 
 | Ártica                             | Consulta una alternativa a la escalera        |
 | Gorraiz                            | Incluye las piezas de exterior                |
 | Esquíroz                           | Precisa la entrada de recogida                |
+
+## Navegación y presupuesto de GEN-77
+
+La [matriz GEN-72](https://linear.app/genesisnavarra/issue/GEN-72) fija los metadatos de `/mudanzas-economicas/`, `/sobre-nosotros/` y `/contacto/`. Las tres páginas usan `InformationLayout` y el registro canónico compartido. Portes y Home enlazan a la página económica y su CTA abre contacto. El menú enlaza los índices y las páginas de empresa y contacto. El pie enlaza los quince destinos nacionales. Los enlaces y las migas de pan se renderizan en HTML.
+
+La identidad familiar procede del README. La descripción del equipo y los vehículos se apoya en el carrusel de Home y la ficha de mudanzas especiales. Las fichas de particulares y portes y los términos existentes respaldan los factores de coste y las prestaciones acordadas en el presupuesto. No se publican datos de base, miembros del equipo, cifras de flota o antigüedad en las páginas nuevas. Contacto usa los canales documentados y los atributos que escucha la integración de GEN-59. La sección de contacto heredada de Home y la página nueva presentan enlaces de contacto, sin formulario de envío.
+
+La suite de Playwright contrasta el sitemap con las 48 URLs aprobadas, recorre los enlaces HTML desde Home y comprueba sus destinos y fragmentos. También comprueba el menú móvil y de escritorio y simula el envío de una conversión por clic de teléfono o WhatsApp. El preview local de reglas canónicas sirve las páginas reales, incluidas las tres de GEN-77.
 
 ## Entorno y verificaciones
 

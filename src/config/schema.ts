@@ -4,7 +4,7 @@
  */
 
 import { SERVICES_DATA, FAQ_DATA } from "../data";
-import { canonicalUrl, siteOrigin, type LegalPath } from "./sitePaths";
+import { canonicalUrl, siteOrigin, type SitePath } from "./sitePaths";
 
 // ─── WebSite ───────────────────────────────────────────
 export const WEBSITE_SCHEMA = {
@@ -77,8 +77,8 @@ export const HOMEPAGE_SCHEMA = [
   FAQ_SCHEMA,
 ];
 
-// ─── BreadcrumbList (legal pages) ─────────────────────
-export function getBreadcrumbSchema(path: LegalPath, label: string) {
+// ─── BreadcrumbList ─────────────────────
+export function getBreadcrumbSchema(path: SitePath, label: string) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

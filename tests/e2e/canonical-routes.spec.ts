@@ -1,22 +1,21 @@
 import { expect, test } from "@playwright/test";
-import { fixturePaths, syntheticPaths } from "../fixtures/canonical-paths";
+import { publishedCommercialPaths } from "../../src/config/sitePaths";
 
 const origin = "http://127.0.0.1:4178";
 const canonicalOrigin = "https://www.transportesnandogp.com";
-test("real and synthetic commercial routes serve only the matrix canonical", async ({
+test("published commercial routes serve only the matrix canonical", async ({
   request,
 }) => {
   const sitemap = await (await request.get(`${origin}/sitemap-0.xml`)).text();
 
-  expect(sitemap.match(/<loc>/g)).toHaveLength(5 + fixturePaths.length);
-  for (const path of fixturePaths) {
+  expect(sitemap.match(/<loc>/g)).toHaveLength(
+    5 + publishedCommercialPaths.length,
+  );
+  for (const path of publishedCommercialPaths) {
     const canonical = await request.get(origin + path, { maxRedirects: 0 });
     expect(canonical.status(), path).toBe(200);
     const html = await canonical.text();
     expect(html).toContain(`rel="canonical" href="${canonicalOrigin}${path}"`);
-    if (syntheticPaths.some((fixture) => fixture === path)) {
-      expect(html).toContain(`id="fixture-link" href="${path}"`);
-    }
     expect(html).toContain('name="robots" content="noindex"');
     expect(sitemap).toContain(`<loc>${canonicalOrigin}${path}</loc>`);
     expect(sitemap).not.toContain(

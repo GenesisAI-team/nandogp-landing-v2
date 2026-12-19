@@ -94,7 +94,7 @@ async function expectContactLinks(page: Page, whatsappLabel: string) {
   const main = page.getByRole("main");
   await expect(
     main.getByRole("link", { name: "Solicitar presupuesto", exact: true }),
-  ).toHaveAttribute("href", "/#contacto");
+  ).toHaveAttribute("href", "/contacto/");
   await expect(main.getByRole("link", { name: whatsappLabel })).toHaveAttribute(
     "href",
     "https://wa.me/34605474930",
@@ -138,8 +138,10 @@ test("links from Home to the eight services and existing contact without JavaScr
   await main
     .getByRole("link", { name: "Solicitar presupuesto", exact: true })
     .click();
-  await expect(page).toHaveURL("/#contacto");
-  await expect(page.locator("#contacto")).toBeVisible();
+  await expect(page).toHaveURL("/contacto/");
+  await expect(
+    page.getByRole("heading", { name: "Pide presupuesto para tu mudanza" }),
+  ).toBeVisible();
 });
 
 for (const { path, heading, title, detail, image, whatsappLabel } of services) {

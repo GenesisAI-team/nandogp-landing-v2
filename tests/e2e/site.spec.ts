@@ -81,7 +81,7 @@ test.describe("HTML without JavaScript", () => {
         /NANDO-GP/,
       );
       await expect(page.locator("main a[href='/']").first()).toBeVisible();
-      await expect(page.locator("footer a[href='/#servicios']")).toBeVisible();
+      await expect(page.locator("footer a[href='/servicios/']")).toBeVisible();
       await page.goto("/");
     }
 
@@ -133,7 +133,7 @@ test("retains carousel, service and FAQ behavior within the viewport", async ({
   if (testInfo.project.name === "mobile") {
     const menu = page.getByRole("button", { name: "Abrir menú" });
     await menu.click();
-    await page.locator(".mobile-menu-overlay a[href='#servicios']").click();
+    await page.getByRole("button", { name: "Cerrar menú" }).click();
     await expect(page.locator(".mobile-menu-overlay")).toHaveCount(0);
     const firstService = page.locator("[id^=mobile-service-expand-]").first();
     const secondService = page.locator("[id^=mobile-service-expand-]").nth(1);

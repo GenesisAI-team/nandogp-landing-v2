@@ -8,19 +8,11 @@ import { Phone, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import useBodyScrollLock from "../hooks/useBodyScrollLock";
 
-interface HeaderProps {
-  home?: boolean;
+export interface HeaderProps {
+  links: readonly { label: string; href: string }[];
 }
 
-const NAV_ITEMS = [
-  { label: "Inicio", href: "#inicio" },
-  { label: "Servicios", href: "#servicios" },
-  { label: "Opiniones", href: "#opiniones" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contacto", href: "#contacto" },
-];
-
-export default function Header({ home = false }: HeaderProps) {
+export default function Header({ links }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useBodyScrollLock(mobileMenuOpen);
@@ -51,8 +43,8 @@ export default function Header({ home = false }: HeaderProps) {
                 -GP
               </span>
             </span>
-            <div className="hidden sm:block h-4 w-px bg-brand-peach/20 ml-2.5" />
-            <span className="hidden sm:inline-block font-mono text-[9px] text-brand-sand tracking-widest uppercase ml-2.5">
+            <div className="hidden xl:block h-4 w-px bg-brand-peach/20 ml-2.5" />
+            <span className="hidden xl:inline-block font-mono text-[9px] text-brand-sand tracking-widest uppercase ml-2.5">
               Mudanzas Profesionales
             </span>
           </div>
@@ -71,10 +63,10 @@ export default function Header({ home = false }: HeaderProps) {
 
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center space-x-3 md:space-x-4 lg:space-x-6 text-[0.65rem] md:text-[0.7rem] lg:text-sm uppercase tracking-wider font-mono">
-            {NAV_ITEMS.map((item) => (
+            {links.map((item) => (
               <a
                 key={item.href}
-                href={home ? item.href : `/${item.href}`}
+                href={item.href}
                 className="text-brand-peach hover:text-brand-white transition-colors"
               >
                 {item.label}
@@ -173,10 +165,10 @@ export default function Header({ home = false }: HeaderProps) {
 
               {/* Nav links */}
               <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain flex flex-col pb-[env(safe-area-inset-bottom)]">
-                {NAV_ITEMS.map((item, i) => (
+                {links.map((item, i) => (
                   <motion.a
                     key={item.href}
-                    href={home ? item.href : `/${item.href}`}
+                    href={item.href}
                     initial={{ opacity: 0, x: 30 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.05 + i * 0.06, duration: 0.3 }}

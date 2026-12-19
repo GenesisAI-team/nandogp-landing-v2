@@ -1,10 +1,12 @@
 import type { ServicePage } from "./pageContracts";
 
+export const smallMovesPath = "/servicios/portes-y-pequenas-mudanzas/";
+export const homeMovesPath = "/servicios/mudanzas-particulares/";
 export const nationalHubPath = "/servicios/mudanzas-nacionales/";
 
 export const publishedServices: readonly ServicePage[] = [
   {
-    path: "/servicios/portes-y-pequenas-mudanzas/",
+    path: smallMovesPath,
     title: "Portes y pequeñas mudanzas en Pamplona",
     seo: {
       title: "Portes y pequeñas mudanzas en Pamplona · NandoGP",
@@ -28,7 +30,7 @@ export const publishedServices: readonly ServicePage[] = [
     },
   },
   {
-    path: "/servicios/mudanzas-particulares/",
+    path: homeMovesPath,
     title: "Mudanzas de pisos y casas para particulares en Pamplona",
     seo: {
       title: "Mudanzas de pisos y casas en Pamplona · NandoGP",

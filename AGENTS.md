@@ -2,7 +2,7 @@
 
 Trabaja exclusivamente en `GenesisAI-team/nandogp-landing-v2`. En la migración abre una rama temporal por issue desde `origin/develop` y una PR con base explícita `develop`. Obtén y verifica esa referencia mediante el fetch explícito del README. El responsable aprueba y ejecuta la integración. `main` corresponde a producción.
 
-H1 publica la Home y las cuatro páginas legales vigentes. H2 posee las fichas de los ocho servicios y el hub nacional. H3 posee localidades y H4 posee rutas; H4 enlaza el hub de H2. Antes de crear una URL o cambiar textos de búsqueda comprueba su fase y la matriz aprobada en GEN-72. Conserva las imágenes originales y los contactos. El catálogo excluye guardamuebles y contenidos editoriales fuera de la matriz.
+H1 publica la Home y las cuatro páginas legales vigentes. H2 posee las fichas de los ocho servicios y el hub nacional. H3 posee localidades y H4 posee rutas; H4 enlaza el hub de H2. H5 completa las tres páginas de GEN-77 y enlaza el inventario aprobado de 44 páginas comerciales y cuatro legales. Antes de crear una URL o cambiar textos de búsqueda comprueba su fase y la matriz aprobada en GEN-72. Conserva las imágenes originales y los contactos. El catálogo excluye guardamuebles y contenidos editoriales fuera de la matriz.
 
 Registra cada ruta comercial aprobada junto con la página que prerenderiza y usa su mismo `path` en los enlaces y en `SiteLayout`. Consulta «Rutas canónicas y sitemap» del README.
 

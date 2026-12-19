@@ -1,4 +1,7 @@
 ---
+import { contactChannels } from "../config/contact";
+import { contactPath } from "../config/sitePaths";
+
 interface Props {
   whatsappLabel?: string;
 }
@@ -18,23 +21,25 @@ const { whatsappLabel } = Astro.props;
   </p>
   <div class="mt-5 flex flex-wrap gap-3">
     <a
-      href="/#contacto"
+      href={contactPath}
       class="inline-flex min-h-11 items-center rounded-lg bg-brand-sand px-4 font-semibold text-brand-dark hover:bg-brand-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-sand"
     >
       Solicitar presupuesto
     </a>
     <a
-      href="https://wa.me/34605474930"
+      href={contactChannels.whatsapp.href}
+      data-contact="whatsapp"
       aria-label={whatsappLabel && `${whatsappLabel} por WhatsApp`}
       class="inline-flex min-h-11 items-center rounded-lg border border-brand-peach px-4 text-brand-sand underline underline-offset-4 hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-sand"
     >
       {whatsappLabel ?? "Escribir por WhatsApp"}
     </a>
     <a
-      href="tel:+34605474930"
+      href={contactChannels.phone.href}
+      data-contact="phone"
       class="inline-flex min-h-11 items-center rounded-lg border border-brand-peach px-4 text-brand-sand underline underline-offset-4 hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-sand"
     >
-      Llamar al 605 47 49 30
+      Llamar al {contactChannels.phone.display}
     </a>
   </div>
 </section>

@@ -1,0 +1,36 @@
+---
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { WEBSITE_SCHEMA, getBreadcrumbSchema } from "../config/schema";
+import type { SEOData } from "../config/seo";
+import type { CommercialPath } from "../config/sitePaths";
+import SiteLayout from "./SiteLayout.astro";
+
+interface Props {
+  path: CommercialPath;
+  heading: string;
+  breadcrumb: string;
+  seo: SEOData;
+}
+
+const { path, heading, breadcrumb, seo } = Astro.props;
+---
+
+<SiteLayout
+  path={path}
+  seo={seo}
+  schemas={[WEBSITE_SCHEMA, getBreadcrumbSchema(path, breadcrumb)]}
+  serviceCatalog
+>
+  <main class="mx-auto max-w-6xl px-4 pt-28 pb-16 sm:px-6">
+    <article class="premium-card space-y-8 rounded-3xl p-6 sm:p-10">
+      <Breadcrumbs current={breadcrumb} />
+      <header class="max-w-3xl space-y-4">
+        <h1 class="font-display text-3xl font-bold text-brand-ivory sm:text-5xl">
+          {heading}
+        </h1>
+        <slot name="intro" />
+      </header>
+      <slot />
+    </article>
+  </main>
+</SiteLayout>

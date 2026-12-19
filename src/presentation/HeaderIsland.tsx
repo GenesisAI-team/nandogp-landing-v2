@@ -1,10 +1,10 @@
-import Header from "../components/Header";
+import Header, { type HeaderProps } from "../components/Header";
 import IslandBoundary from "./IslandBoundary";
 
-export default function HeaderIsland({ home }: { home?: boolean }) {
+export default function HeaderIsland({ links }: HeaderProps) {
   return (
     <IslandBoundary>
-      <Header home={home} />
+      <Header links={links} />
     </IslandBoundary>
   );
 }

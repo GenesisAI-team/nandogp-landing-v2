@@ -67,7 +67,7 @@ for (const entry of nationalRouteMatrix) {
     ).toHaveAttribute("href", hub);
     await expect(
       main.getByRole("link", { name: "Solicitar presupuesto" }),
-    ).toHaveAttribute("href", "/#contacto");
+    ).toHaveAttribute("href", "/contacto/");
     await expect(
       main.getByRole("link", { name: "Escribir por WhatsApp" }),
     ).toHaveAttribute("href", "https://wa.me/34605474930");

@@ -1,0 +1,67 @@
+---
+import { contactChannels } from "../config/contact";
+import { contactPath, legalPaths } from "../config/sitePaths";
+import InformationLayout from "../layouts/InformationLayout.astro";
+
+const seo = {
+  title: "Presupuesto de mudanza en Pamplona · Contacto NandoGP",
+  description:
+    "Contacta con NandoGP por teléfono o WhatsApp. Indica dónde recogemos y entregamos, qué vas a trasladar y en qué fecha para pedir presupuesto.",
+};
+const linkClass =
+  "inline-flex min-h-11 max-w-full items-center rounded-lg border border-brand-peach px-4 text-brand-sand underline underline-offset-4 hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-sand";
+---
+
+<InformationLayout
+  path={contactPath}
+  heading="Pide presupuesto para tu mudanza"
+  breadcrumb="Contacto"
+  seo={seo}
+>
+  <p slot="intro" class="text-lg leading-relaxed text-brand-sand">
+    Contacta con Transportes NandoGP por WhatsApp, teléfono o correo electrónico
+    para contarnos qué necesitas trasladar.
+  </p>
+  <div class="flex flex-wrap gap-3">
+    <a
+      href={contactChannels.whatsapp.href}
+      data-contact="whatsapp"
+      class={linkClass}
+    >
+      Escribir por WhatsApp
+    </a>
+    <a href={contactChannels.phone.href} data-contact="phone" class={linkClass}>
+      Llamar al {contactChannels.phone.display}
+    </a>
+    <a
+      href={contactChannels.email.href}
+      class:list={[linkClass, "[overflow-wrap:anywhere]"]}
+    >
+      {contactChannels.email.display}
+    </a>
+  </div>
+  <section class="max-w-3xl space-y-3" aria-labelledby="datos-presupuesto">
+    <h2 id="datos-presupuesto" class="font-display text-2xl font-bold">
+      Qué indicar para pedir una valoración
+    </h2>
+    <ul class="list-disc space-y-2 ps-5 leading-relaxed text-brand-sand">
+      <li>Localidades de recogida y entrega y fecha prevista.</li>
+      <li>
+        Inventario aproximado de cajas y muebles, con medidas de las piezas
+        grandes.
+      </li>
+      <li>Plantas, ascensores y cualquier dificultad de acceso.</li>
+      <li>
+        Qué tendrás embalado y qué ayuda necesitas con el montaje o la
+        protección.
+      </li>
+    </ul>
+    <p class="text-sm text-brand-sand">
+      Consulta cómo se tratan tus datos en la
+      <a href={legalPaths.privacidad} class="underline underline-offset-4">
+        política de privacidad
+      </a>
+      .
+    </p>
+  </section>
+</InformationLayout>
