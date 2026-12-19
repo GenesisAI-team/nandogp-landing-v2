@@ -1,6 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
+import { nationalRouteMatrix } from "../fixtures/national-route-matrix";
 
 const serviceIndex = "/servicios/";
+const nationalHub = "/servicios/mudanzas-nacionales/";
 const services = [
   {
     path: "/servicios/portes-y-pequenas-mudanzas/",
@@ -17,7 +19,7 @@ const services = [
     image: "/Carrousel-Nando-2.webp",
   },
   {
-    path: "/servicios/mudanzas-nacionales/",
+    path: nationalHub,
     heading: "Mudanzas nacionales desde Pamplona",
     title: "Mudanzas nacionales desde Pamplona · NandoGP",
     detail: "municipio de destino",
@@ -166,7 +168,7 @@ for (const { path, heading, title, detail, image, whatsappLabel } of services) {
     await expect(related.getByRole("link")).toHaveCount(7);
     await expect(related.locator(`a[href="${path}"]`)).toHaveCount(0);
     await expect(main.locator('a[href^="/mudanzas-nacionales/"]')).toHaveCount(
-      0,
+      path === nationalHub ? nationalRouteMatrix.length : 0,
     );
     await main.getByRole("link", { name: "Volver a servicios" }).click();
     await expect(page).toHaveURL(serviceIndex);

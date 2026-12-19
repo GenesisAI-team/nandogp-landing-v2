@@ -4,7 +4,6 @@ import {
 } from "../../src/config/sitePaths.ts";
 
 export const syntheticPaths = [
-  "/mudanzas-nacionales/pamplona-vitoria-gasteiz/",
   "/sobre-nosotros/",
   "/contacto/",
   "/mudanzas-economicas/",

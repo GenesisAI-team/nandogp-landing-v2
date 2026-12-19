@@ -2,6 +2,10 @@ const {
   localityIndex,
   publishedLocalities,
 } = require("./src/config/localityPages.ts");
+const {
+  publishedNationalRoutes,
+} = require("./src/config/nationalRoutePages.ts");
+const { nationalHubPath } = require("./src/config/servicePages.ts");
 
 module.exports = {
   ci: {
@@ -17,6 +21,8 @@ module.exports = {
         "/cookies",
         localityIndex.path,
         ...publishedLocalities.map(({ path }) => path),
+        nationalHubPath,
+        ...publishedNationalRoutes.map(({ path }) => path),
       ].map((path) => `http://127.0.0.1:4177${path}`),
       numberOfRuns: 3,
       settings: {
