@@ -7,6 +7,12 @@ const {
 } = require("./src/config/nationalRoutePages.ts");
 const { nationalHubPath } = require("./src/config/servicePages.ts");
 
+const {
+  aboutPath,
+  contactPath,
+  economicMovesPath,
+} = require("./src/config/sitePaths.ts");
+
 module.exports = {
   ci: {
     collect: {
@@ -19,6 +25,9 @@ module.exports = {
         "/privacidad",
         "/terminos",
         "/cookies",
+        aboutPath,
+        contactPath,
+        economicMovesPath,
         localityIndex.path,
         ...publishedLocalities.map(({ path }) => path),
         nationalHubPath,

@@ -1,5 +1,6 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ServiceContact from "../../components/ServiceContact.astro";
 import { localityIndex, publishedLocalities } from "../../config/localityPages";
 import { WEBSITE_SCHEMA } from "../../config/schema";
@@ -36,12 +37,10 @@ const schemas = [
 <SiteLayout path={path} seo={seo} schemas={schemas} serviceCatalog>
   <main class="mx-auto max-w-6xl px-4 pt-28 pb-16 sm:px-6">
     <article class="premium-card space-y-8 rounded-3xl p-6 sm:p-10">
-      <a
-        href={localityIndex.path}
-        class="inline-flex min-h-11 items-center rounded-sm text-brand-sand underline underline-offset-4 hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-sand"
-      >
-        Ver zonas de mudanzas
-      </a>
+      <Breadcrumbs
+        current={title}
+        parent={{ href: localityIndex.path, label: "Ver zonas de mudanzas" }}
+      />
       <h1 class="font-display text-3xl font-bold text-brand-ivory sm:text-5xl">
         {title}
       </h1>

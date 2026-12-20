@@ -32,10 +32,16 @@ export const legalPaths = {
 export const h1Paths = ["/", ...Object.values(legalPaths)] as const;
 
 export const serviceIndexPath = "/servicios/";
+export const economicMovesPath = "/mudanzas-economicas/";
+export const aboutPath = "/sobre-nosotros/";
+export const contactPath = "/contacto/";
 
 // Add an approved path here in the same change that prerenders its page.
 export const publishedCommercialPaths: readonly CommercialPath[] = [
   serviceIndexPath,
+  economicMovesPath,
+  aboutPath,
+  contactPath,
   ...publishedServices.map(({ path }) => path),
   localityIndex.path,
   ...publishedLocalities.map(({ path }) => path),

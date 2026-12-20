@@ -1,12 +1,16 @@
 import { defineConfig } from "vite";
-import { h1Paths } from "../../src/config/sitePaths.ts";
+import {
+  h1Paths,
+  publishedCommercialPaths,
+} from "../../src/config/sitePaths.ts";
 import { staticRoutes } from "../../src/infrastructure/static-routing.ts";
-import { fixturePaths } from "./canonical-paths.ts";
 
-const routes = staticRoutes([...h1Paths, ...fixturePaths]).map((route) => ({
-  ...route,
-  pattern: new RegExp(route.src),
-}));
+const routes = staticRoutes([...h1Paths, ...publishedCommercialPaths]).map(
+  (route) => ({
+    ...route,
+    pattern: new RegExp(route.src),
+  }),
+);
 
 export default defineConfig({
   appType: "mpa",

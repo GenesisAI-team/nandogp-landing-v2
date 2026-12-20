@@ -1,0 +1,92 @@
+---
+import { homeMovesPath, smallMovesPath } from "../config/servicePages";
+import { contactPath, economicMovesPath } from "../config/sitePaths";
+import InformationLayout from "../layouts/InformationLayout.astro";
+
+const seo = {
+  title: "Mudanzas económicas en Pamplona · NandoGP",
+  description:
+    "Pide presupuesto para una mudanza económica en Pamplona. Consulta cómo influyen el volumen, los accesos y el embalaje que prefieras hacer tú.",
+};
+---
+
+<InformationLayout
+  path={economicMovesPath}
+  heading="Mudanzas económicas en Pamplona"
+  breadcrumb="Mudanzas económicas"
+  seo={seo}
+>
+  <p slot="intro" class="text-lg leading-relaxed text-brand-sand">
+    Si vas a trasladar tu vivienda y quieres ajustar el presupuesto, empieza por
+    decidir qué te llevas y qué tareas puedes preparar antes de la recogida.
+  </p>
+  <section class="max-w-3xl space-y-3" aria-labelledby="coste">
+    <h2 id="coste" class="font-display text-2xl font-bold">
+      Qué influye en el coste
+    </h2>
+    <ul class="list-disc space-y-2 ps-5 leading-relaxed text-brand-sand">
+      <li>
+        El volumen y el peso de las cajas, los muebles y los electrodomésticos.
+      </li>
+      <li>
+        La distancia entre recogida y entrega y los accesos en ambos puntos,
+        como las escaleras, el ascensor o el espacio para acercar el vehículo.
+      </li>
+      <li>
+        El trabajo adicional que solicites, como embalaje, desmontaje, montaje o
+        medios para sacar una pieza voluminosa.
+      </li>
+    </ul>
+  </section>
+  <section class="max-w-3xl space-y-3" aria-labelledby="presupuesto">
+    <h2 id="presupuesto" class="font-display text-2xl font-bold">
+      Qué incluye el presupuesto
+    </h2>
+    <p class="leading-relaxed text-brand-sand">
+      La valoración contempla el traslado de los bultos que declares entre los
+      dos puntos. Al pedirla, confirma qué ayuda necesitas para cargar y
+      descargar y qué muebles requieren protección, desmontaje o montaje. Así
+      podrás revisar qué tareas quedan incluidas en tu propuesta antes de
+      confirmarla.
+    </p>
+  </section>
+  <section class="max-w-3xl space-y-3" aria-labelledby="preparacion">
+    <h2 id="preparacion" class="font-display text-2xl font-bold">
+      Qué puedes preparar por tu cuenta
+    </h2>
+    <p class="leading-relaxed text-brand-sand">
+      Separa lo que se queda, prepara un inventario y embala y etiqueta las
+      cajas que puedas dejar listas. Marca las piezas frágiles o difíciles de
+      mover para acordar cuáles necesitan ayuda. Si tienes margen con la fecha,
+      indica qué días te encajan al pedir la valoración.
+    </p>
+  </section>
+  <section
+    class="rounded-2xl bg-brand-brown p-6 sm:p-8"
+    aria-labelledby="consulta"
+  >
+    <h2 id="consulta" class="font-display text-2xl font-bold">
+      Presupuesto para tu traslado
+    </h2>
+    <p class="mt-2 text-brand-sand">
+      Cuéntanos qué vas a mover y qué tendrás preparado.
+    </p>
+    <a
+      href={contactPath}
+      class="mt-5 inline-flex min-h-11 items-center rounded-lg bg-brand-sand px-4 font-semibold text-brand-dark hover:bg-brand-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-sand"
+    >
+      Pedir presupuesto ajustado
+    </a>
+  </section>
+  <p class="max-w-3xl leading-relaxed text-brand-sand">
+    Si solo necesitas mover unos pocos bultos, consulta
+    <a class="underline underline-offset-4" href={smallMovesPath}>
+      portes y pequeñas mudanzas
+    </a>
+    . Si quieres planificar la recogida de toda la vivienda, consulta
+    <a class="underline underline-offset-4" href={homeMovesPath}>
+      mudanzas de pisos y casas
+    </a>
+    .
+  </p>
+</InformationLayout>

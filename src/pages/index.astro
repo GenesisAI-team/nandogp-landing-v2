@@ -10,7 +10,12 @@ import SidebarMenu from "../components/SidebarMenu";
 import { localityIndex } from "../config/localityPages";
 import { SEO_HOME } from "../config/seo";
 import { HOMEPAGE_SCHEMA } from "../config/schema";
-import { serviceIndexPath } from "../config/sitePaths";
+import {
+  aboutPath,
+  contactPath,
+  economicMovesPath,
+  serviceIndexPath,
+} from "../config/sitePaths";
 import { FAQ_DATA, SERVICES_DATA } from "../data";
 ---
 
@@ -44,6 +49,18 @@ import { FAQ_DATA, SERVICES_DATA } from "../data";
       >
         Ver zonas de mudanzas
       </a>
+      {[
+        { href: economicMovesPath, label: "Mudanzas económicas" },
+        { href: aboutPath, label: "Sobre nosotros" },
+        { href: contactPath, label: "Pedir presupuesto" },
+      ].map(({ href, label }) => (
+        <a
+          href={href}
+          class="inline-flex min-h-11 items-center rounded-lg bg-brand-dark px-5 font-semibold text-brand-sand underline underline-offset-4 hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-sand"
+        >
+          {label}
+        </a>
+      ))}
     </div>
     <SectionTransition src="/Transition-1-No-bg.webp" />
     <Reviews />

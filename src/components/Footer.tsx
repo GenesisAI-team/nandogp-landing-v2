@@ -6,9 +6,16 @@
 import { ShieldCheck } from "lucide-react";
 import GoogleRatingCard from "./GoogleRatingCard";
 import { GOOGLE_REVIEWS } from "../config/googleReviews";
-import { legalPaths } from "../config/sitePaths";
-
-const PHONE_NUMBER = "+34 605 47 49 30";
+import { contactChannels } from "../config/contact";
+import { localityIndex } from "../config/localityPages";
+import { publishedNationalRoutes } from "../config/nationalRoutePages";
+import {
+  aboutPath,
+  contactPath,
+  economicMovesPath,
+  legalPaths,
+  serviceIndexPath,
+} from "../config/sitePaths";
 
 const LEGAL_LINKS = [
   { label: "Aviso Legal", to: legalPaths["aviso-legal"] },
@@ -67,12 +74,27 @@ export default function Footer({
               </li>
               <li>
                 <a
-                  href={home ? "#servicios" : "/#servicios"}
+                  href={serviceIndexPath}
                   className="hover:text-brand-white transition-all"
                 >
                   Servicios de Mudanza
                 </a>
               </li>
+              {[
+                { href: localityIndex.path, label: "Zonas de mudanzas" },
+                { href: economicMovesPath, label: "Mudanzas económicas" },
+                { href: aboutPath, label: "Sobre nosotros" },
+                { href: contactPath, label: "Contacto" },
+              ].map(({ href, label }) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    className="hover:text-brand-white transition-all"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
               <li>
                 <a
                   href={home ? "#faq" : "/#faq"}
@@ -103,24 +125,56 @@ export default function Footer({
             </p>
             <div className="font-mono text-xs space-y-1 text-brand-sand">
               <p>
-                📞 Tel:{" "}
-                <strong className="text-brand-white">+34 605 47 49 30</strong>
+                <a
+                  href={contactChannels.phone.href}
+                  data-contact="phone"
+                  className="text-brand-white underline"
+                >
+                  Llamar al {contactChannels.phone.display}
+                </a>
               </p>
               <p>
-                📞 Whatsapp:{" "}
-                <strong className="text-brand-white">{PHONE_NUMBER}</strong>
+                <a
+                  href={contactChannels.whatsapp.href}
+                  data-contact="whatsapp"
+                  className="text-brand-white underline"
+                >
+                  Escribir por WhatsApp
+                </a>
               </p>
               <p>
-                ✉ Soporte:{" "}
-                <strong className="text-brand-white">
-                  nandogp.info@gmail.com
-                </strong>
+                <a
+                  href={contactChannels.email.href}
+                  className="break-all text-brand-white underline"
+                >
+                  {contactChannels.email.display}
+                </a>
               </p>
-              <p>📍 Central Operativa: Pamplona, España</p>
             </div>
           </div>
 
-          <div className="md:col-span-12 md:col-start-2 flex justify-center pt-4">
+          <nav aria-labelledby="footer-destinations" className="md:col-span-12">
+            <h2
+              id="footer-destinations"
+              className="font-mono text-xs font-bold uppercase tracking-wider text-brand-white"
+            >
+              Rutas nacionales desde Pamplona
+            </h2>
+            <ul className="mt-4 grid grid-cols-2 gap-x-3 sm:grid-cols-3 lg:grid-cols-5">
+              {publishedNationalRoutes.map(({ path, destination }) => (
+                <li key={path}>
+                  <a
+                    href={path}
+                    className="inline-flex min-h-11 items-center px-2 text-sm text-brand-sand underline underline-offset-4 hover:text-brand-white"
+                  >
+                    {destination}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="md:col-span-12 flex justify-center pt-4">
             <GoogleRatingCard
               rating={GOOGLE_REVIEWS.rating}
               reviewCount={GOOGLE_REVIEWS.reviewCount}
@@ -138,16 +192,15 @@ export default function Footer({
             reservados. Diseñado con total fluidez y dinamismo.
           </p>
 
-          <div className="flex space-x-4">
-            {LEGAL_LINKS.map((link, i) => (
-              <span key={link.to} className="flex items-center space-x-4">
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
+            {LEGAL_LINKS.map((link) => (
+              <span key={link.to} className="flex items-center">
                 <a
                   href={link.to}
                   className="hover:text-brand-white transition-all"
                 >
                   {link.label}
                 </a>
-                {i < LEGAL_LINKS.length - 1 && <span>•</span>}
               </span>
             ))}
           </div>

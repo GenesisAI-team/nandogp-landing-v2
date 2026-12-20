@@ -1,0 +1,58 @@
+---
+import { aboutPath, contactPath, serviceIndexPath } from "../config/sitePaths";
+import InformationLayout from "../layouts/InformationLayout.astro";
+
+const seo = {
+  title: "Sobre Transportes NandoGP · Equipo y forma de trabajar",
+  description:
+    "Conoce al equipo de NandoGP y cómo organizamos la recogida, la protección de los muebles y la entrega de tu mudanza.",
+};
+---
+
+<InformationLayout
+  path={aboutPath}
+  heading="Conoce a Transportes NandoGP"
+  breadcrumb="Sobre nosotros"
+  seo={seo}
+>
+  <p slot="intro" class="text-lg leading-relaxed text-brand-sand">
+    Somos una empresa familiar de mudanzas y transportes para particulares y
+    empresas. Organizamos mudanzas de viviendas y oficinas, y portes de muebles
+    y otros bultos.
+  </p>
+  <section class="max-w-3xl space-y-3" aria-labelledby="equipo">
+    <h2 id="equipo" class="font-display text-2xl font-bold">
+      Equipo y vehículos
+    </h2>
+    <p class="leading-relaxed text-brand-sand">
+      El equipo valora qué operarios, protecciones y vehículo requiere el
+      traslado según el inventario y los accesos. Para una pieza voluminosa, las
+      medidas y las fotos del recorrido ayudan a decidir cómo sacarla y
+      entregarla.
+    </p>
+  </section>
+  <section class="max-w-3xl space-y-3" aria-labelledby="recogida-entrega">
+    <h2 id="recogida-entrega" class="font-display text-2xl font-bold">
+      De la recogida a la entrega
+    </h2>
+    <p class="leading-relaxed text-brand-sand">
+      Antes de la recogida, acordamos los puntos de carga y descarga y revisamos
+      qué muebles requieren protección o desmontaje. En la entrega se monta el
+      mobiliario cuando se ha incluido ese trabajo en el traslado.
+    </p>
+  </section>
+  <div class="flex flex-wrap gap-5">
+    <a
+      href={contactPath}
+      class="inline-flex min-h-11 items-center rounded-lg bg-brand-sand px-4 font-semibold text-brand-dark hover:bg-brand-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-sand"
+    >
+      Pedir presupuesto
+    </a>
+    <a
+      href={serviceIndexPath}
+      class="inline-flex min-h-11 items-center rounded-sm text-brand-sand underline underline-offset-4 hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-sand"
+    >
+      Ver servicios de mudanzas
+    </a>
+  </div>
+</InformationLayout>

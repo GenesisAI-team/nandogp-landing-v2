@@ -3,8 +3,15 @@ import "../index.css";
 import HeaderIsland from "../presentation/HeaderIsland";
 import Footer from "../components/Footer";
 import FloatingContact from "../components/FloatingContact";
+import { localityIndex } from "../config/localityPages";
 import type { SEOData } from "../config/seo";
-import { canonicalUrl, type SitePath } from "../config/sitePaths";
+import {
+  aboutPath,
+  canonicalUrl,
+  contactPath,
+  serviceIndexPath,
+  type SitePath,
+} from "../config/sitePaths";
 
 type Props = {
   seo: SEOData;
@@ -20,6 +27,13 @@ const {
   schemas = [],
   serviceCatalog = false,
 } = Astro.props;
+const navigationLinks = [
+  { label: "Inicio", href: home ? "#inicio" : "/" },
+  { label: "Servicios", href: serviceIndexPath },
+  { label: "Zonas", href: localityIndex.path },
+  { label: "Empresa", href: aboutPath },
+  { label: "Contacto", href: contactPath },
+];
 const canonical = path && canonicalUrl(path);
 const noindex = notFound || process.env.VERCEL_ENV === "preview";
 const gtmId = import.meta.env.VITE_GTM_ID?.trim();
@@ -117,7 +131,7 @@ const gtmId = import.meta.env.VITE_GTM_ID?.trim();
   </head>
   <body>
     <div class="nando-bg min-h-screen text-brand-white font-sans selection:text-brand-white relative overflow-x-hidden">
-      <HeaderIsland home={home} client:load />
+      <HeaderIsland links={navigationLinks} client:load />
       <slot />
       <Footer home={home} serviceCatalog={serviceCatalog} />
       <FloatingContact />

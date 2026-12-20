@@ -43,7 +43,7 @@ describe("static routing", () => {
     ]);
   });
 
-  it("exposes Home, legal pages, services and approved local and national routes in the Vercel configuration", async () => {
+  it("exposes the 44 commercial routes and four legal pages in the Vercel configuration", async () => {
     const { config } = await import("../../vercel");
     expect(config.routes).toEqual([
       ...staticRoutes([
@@ -53,6 +53,9 @@ describe("static routing", () => {
         "/terminos",
         "/cookies",
         "/servicios/",
+        "/mudanzas-economicas/",
+        "/sobre-nosotros/",
+        "/contacto/",
         "/servicios/portes-y-pequenas-mudanzas/",
         "/servicios/mudanzas-particulares/",
         "/servicios/mudanzas-nacionales/",

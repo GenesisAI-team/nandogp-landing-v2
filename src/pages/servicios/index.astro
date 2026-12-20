@@ -1,8 +1,10 @@
 ---
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ServiceContact from "../../components/ServiceContact.astro";
+import { localityIndex } from "../../config/localityPages";
 import { WEBSITE_SCHEMA } from "../../config/schema";
 import { publishedServices } from "../../config/servicePages";
-import { serviceIndexPath } from "../../config/sitePaths";
+import { economicMovesPath, serviceIndexPath } from "../../config/sitePaths";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 
 const seo = {
@@ -20,6 +22,7 @@ const seo = {
 >
   <main class="mx-auto max-w-6xl px-4 pt-28 pb-16 sm:px-6">
     <div class="premium-card space-y-8 rounded-3xl p-6 sm:p-10">
+      <Breadcrumbs current="Servicios" />
       <header class="max-w-3xl space-y-4">
         <h1 class="font-display text-3xl font-bold text-brand-ivory sm:text-5xl">
           Servicios de mudanzas y transporte en Pamplona
@@ -45,6 +48,20 @@ const seo = {
           </li>
         ))}
       </ul>
+      <div class="flex flex-wrap gap-x-6 text-brand-sand">
+        <a
+          href={localityIndex.path}
+          class="inline-flex min-h-11 items-center underline underline-offset-4"
+        >
+          Ver zonas de mudanzas
+        </a>
+        <a
+          href={economicMovesPath}
+          class="inline-flex min-h-11 items-center underline underline-offset-4"
+        >
+          Mudanzas económicas
+        </a>
+      </div>
       <ServiceContact />
     </div>
   </main>

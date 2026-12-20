@@ -1,10 +1,19 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ServiceContact from "../../components/ServiceContact.astro";
 import { publishedNationalRoutes } from "../../config/nationalRoutePages";
 import { WEBSITE_SCHEMA } from "../../config/schema";
-import { nationalHubPath, publishedServices } from "../../config/servicePages";
-import { canonicalUrl, serviceIndexPath } from "../../config/sitePaths";
+import {
+  nationalHubPath,
+  publishedServices,
+  smallMovesPath,
+} from "../../config/servicePages";
+import {
+  canonicalUrl,
+  economicMovesPath,
+  serviceIndexPath,
+} from "../../config/sitePaths";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 
 export const getStaticPaths = (() =>
@@ -36,12 +45,10 @@ const schemas = [
 <SiteLayout path={path} seo={seo} schemas={schemas} serviceCatalog>
   <main class="mx-auto max-w-6xl px-4 pt-28 pb-16 sm:px-6">
     <article class="premium-card space-y-8 rounded-3xl p-6 sm:p-10">
-      <a
-        class="inline-flex min-h-11 items-center rounded-sm text-brand-sand underline underline-offset-4 hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-sand"
-        href={serviceIndexPath}
-      >
-        Volver a servicios
-      </a>
+      <Breadcrumbs
+        current={title}
+        parent={{ href: serviceIndexPath, label: "Volver a servicios" }}
+      />
       <header class="max-w-3xl space-y-4">
         <h1 class="font-display text-3xl font-bold text-brand-ivory sm:text-5xl">
           {title}
@@ -80,6 +87,15 @@ const schemas = [
           />
         )}
       </div>
+      {path === smallMovesPath && (
+        <p class="max-w-3xl text-brand-sand">
+          ¿Quieres ajustar el presupuesto de un traslado de vivienda? Consulta{" "}
+          <a class="underline underline-offset-4" href={economicMovesPath}>
+            Mudanzas económicas
+          </a>
+          .
+        </p>
+      )}
       <ServiceContact whatsappLabel={whatsappLabel} />
       {path === nationalHubPath && (
         <nav aria-labelledby="national-destinations">
