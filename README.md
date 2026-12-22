@@ -81,6 +81,10 @@ La identidad familiar procede del README. La descripción del equipo y los vehí
 
 La suite de Playwright contrasta el sitemap con las 48 URLs aprobadas, recorre los enlaces HTML desde Home y comprueba sus destinos y fragmentos. También comprueba el menú móvil y de escritorio y simula el envío de una conversión por clic de teléfono o WhatsApp. El preview local de reglas canónicas sirve las páginas reales, incluidas las tres de GEN-77.
 
+## Identidad visual y assets de GEN-163
+
+El [contrato visual](docs/identidad-visual-y-assets.md) documenta la auditoría de recursos, los 65 originales pendientes y la sustitución por ID. El [manifiesto tipado](src/config/visualAssetManifest.ts) registra las posiciones, reutilizaciones y perfiles de entrega para Content Factory.
+
 ## Entorno y verificaciones
 
 Versiones fijadas para desarrollo y CI: Node **22.24.0** (`.node-version`), Corepack **0.36.0** y pnpm **10.34.10** (`packageManager`). Astro 7 requiere al menos Node 22.23.4. Usa un gestor de Node para activar 22.24.0 y prepara Corepack antes de instalar el proyecto.
