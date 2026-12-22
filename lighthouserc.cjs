@@ -5,12 +5,13 @@ const {
 const {
   publishedNationalRoutes,
 } = require("./src/config/nationalRoutePages.ts");
-const { nationalHubPath } = require("./src/config/servicePages.ts");
+const { publishedServices } = require("./src/config/servicePages.ts");
 
 const {
   aboutPath,
   contactPath,
   economicMovesPath,
+  serviceIndexPath,
 } = require("./src/config/sitePaths.ts");
 
 module.exports = {
@@ -30,7 +31,8 @@ module.exports = {
         economicMovesPath,
         localityIndex.path,
         ...publishedLocalities.map(({ path }) => path),
-        nationalHubPath,
+        serviceIndexPath,
+        ...publishedServices.map(({ path }) => path),
         ...publishedNationalRoutes.map(({ path }) => path),
       ].map((path) => `http://127.0.0.1:4177${path}`),
       numberOfRuns: 3,

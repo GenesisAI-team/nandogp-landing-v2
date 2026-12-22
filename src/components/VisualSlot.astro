@@ -1,0 +1,123 @@
+---
+import { statSync } from "node:fs";
+import { join } from "node:path";
+import type { CommercialPath } from "../config/sitePaths";
+import { imageProfiles, plannedOriginals } from "../config/visualAssetManifest";
+import {
+  findVisualSlot,
+  resolveVisualImage,
+  visualAssetDirectory,
+  type VisualSlotName,
+} from "../presentation/visualSlots";
+
+interface Props {
+  path: CommercialPath;
+  slot: VisualSlotName;
+  subject?: CommercialPath;
+  class?: string;
+  sizes?: string;
+  eager?: boolean;
+  showPlaceholder?: boolean;
+}
+
+const {
+  path,
+  slot,
+  subject,
+  class: className,
+  sizes,
+  eager = false,
+  showPlaceholder = true,
+} = Astro.props;
+const placement = findVisualSlot(path, slot, subject);
+const profile = placement && imageProfiles[placement.profile];
+const image =
+  placement &&
+  resolveVisualImage(
+    plannedOriginals[placement.id],
+    placement.profile,
+    (filename) =>
+      statSync(join("public", visualAssetDirectory, filename), {
+        throwIfNoEntry: false,
+      })?.isFile() === true,
+    slot === "card",
+  );
+const vercelEnv = process.env.VERCEL_ENV;
+const preview =
+  vercelEnv === "preview" ||
+  (!vercelEnv &&
+    (import.meta.env.DEV || process.env.NANDOGP_VISUAL_PREVIEW === "1"));
+---
+
+{placement && profile && (image || (preview && showPlaceholder)) && (
+  <figure
+    class:list={["visual-slot", className]}
+    data-visual-id={preview ? placement.id : undefined}
+    data-visual-slot={preview ? slot : undefined}
+    aria-hidden={image ? undefined : "true"}
+    style={{
+      "--crop-desktop": profile.crop.desktop.replace(":", " / "),
+      "--crop-mobile": profile.crop.mobile.replace(":", " / "),
+      "--focal": image?.focal,
+    }}
+  >
+    {image && (
+      <>
+        <img
+          src={image.src}
+          srcset={image.srcset}
+          sizes={sizes}
+          width={image.width}
+          height={image.height}
+          alt={image.alt}
+          loading={eager ? "eager" : "lazy"}
+          fetchpriority={eager ? "high" : undefined}
+          decoding="async"
+        />
+        {image.illustrative && <figcaption>Imagen ilustrativa</figcaption>}
+      </>
+    )}
+  </figure>
+)}
+
+<style>
+  .visual-slot {
+    position: relative;
+    aspect-ratio: var(--crop-mobile);
+    overflow: hidden;
+    border-radius: 1rem;
+    box-shadow: inset 0 0 0 1px rgb(217 152 96 / 24%);
+    background:
+      radial-gradient(
+        ellipse at 18% 0%,
+        rgb(168 107 60 / 19%),
+        transparent 75%
+      ),
+      #15100b;
+  }
+
+  @media (min-width: 48rem) {
+    .visual-slot {
+      aspect-ratio: var(--crop-desktop);
+    }
+  }
+
+  .visual-slot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--focal);
+  }
+
+  .visual-slot figcaption {
+    position: absolute;
+    inset-inline-end: 0.75rem;
+    inset-block-end: 0.75rem;
+    border-radius: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    background: #15100b;
+    color: #ede0d0;
+    font-size: 0.75rem;
+  }
+</style>

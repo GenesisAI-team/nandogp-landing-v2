@@ -1,0 +1,26 @@
+---
+import type { CommercialPath } from "../config/sitePaths";
+import VisualSlot from "./VisualSlot.astro";
+
+interface Props {
+  path: CommercialPath;
+  title: string;
+}
+
+const { path, title } = Astro.props;
+---
+
+<header class="grid items-center gap-6 md:has-[figure]:grid-cols-2">
+  <div class="max-w-3xl space-y-4">
+    <h1 class="font-display text-3xl font-bold text-brand-ivory sm:text-5xl">
+      {title}
+    </h1>
+    <slot />
+  </div>
+  <VisualSlot
+    path={path}
+    slot="hero"
+    sizes="(min-width: 72rem) 32rem, (min-width: 48rem) 50vw, 100vw"
+    eager
+  />
+</header>
