@@ -108,6 +108,11 @@ for (const [label, path] of samples) {
         await expect(slot.locator("img")).toHaveCount(0);
       }
     }
+    if (await card.count()) {
+      const link = card.locator("xpath=..").getByRole("link");
+      const target = await link.boundingBox();
+      expect(target?.height).toBeGreaterThanOrEqual(44);
+    }
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= window.innerWidth,
