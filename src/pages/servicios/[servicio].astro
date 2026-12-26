@@ -2,6 +2,8 @@
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ServiceContact from "../../components/ServiceContact.astro";
+import VisualHero from "../../components/VisualHero.astro";
+import VisualSlot from "../../components/VisualSlot.astro";
 import { publishedNationalRoutes } from "../../config/nationalRoutePages";
 import { WEBSITE_SCHEMA } from "../../config/schema";
 import {
@@ -49,15 +51,14 @@ const schemas = [
         current={title}
         parent={{ href: serviceIndexPath, label: "Volver a servicios" }}
       />
-      <header class="max-w-3xl space-y-4">
-        <h1 class="font-display text-3xl font-bold text-brand-ivory sm:text-5xl">
-          {title}
-        </h1>
+      <VisualHero path={path} title={title}>
         <p class="text-lg leading-relaxed text-brand-sand">{intro}</p>
-      </header>
+      </VisualHero>
+      <ServiceContact whatsappLabel={whatsappLabel} />
       <div
         class:list={[
           "grid items-start gap-8",
+          "md:has-[figure]:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]",
           image && "md:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]",
         ]}
       >
@@ -75,17 +76,25 @@ const schemas = [
         ) : (
           <p class="max-w-3xl leading-relaxed text-brand-sand">{detail}</p>
         )}
-        {image && (
-          <img
-            src={image.src}
-            alt={image.alt}
-            width={image.width}
-            height={image.height}
-            loading="lazy"
-            decoding="async"
-            class="h-auto w-full max-w-80 rounded-2xl"
+        <div class="hidden space-y-4 has-[img]:block has-[figure]:block">
+          {image && (
+            <img
+              src={image.src}
+              alt={image.alt}
+              width={image.width}
+              height={image.height}
+              loading="lazy"
+              decoding="async"
+              class="h-auto w-full max-w-80 rounded-2xl"
+            />
+          )}
+          <VisualSlot
+            path={path}
+            slot="detail"
+            class="max-w-80"
+            sizes="20rem"
           />
-        )}
+        </div>
       </div>
       {path === smallMovesPath && (
         <p class="max-w-3xl text-brand-sand">
@@ -96,7 +105,6 @@ const schemas = [
           .
         </p>
       )}
-      <ServiceContact whatsappLabel={whatsappLabel} />
       {path === nationalHubPath && (
         <nav aria-labelledby="national-destinations">
           <h2 id="national-destinations" class="font-display text-xl font-bold">

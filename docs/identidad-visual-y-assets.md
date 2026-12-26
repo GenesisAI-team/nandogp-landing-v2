@@ -49,3 +49,32 @@ Cambiar la entrega de un ID mantiene su slug, ruta y posiciones. Los consumidore
 - **Geografía.** Confirmar dos lugares distintos por localidad y uno por destino con fuentes fiables, sin precisar submunicipios para Zizur. Una imagen geográfica identifica un lugar, sin atribuir a NandoGP una sede ni un trabajo en él. Validar fidelidad arquitectónica y marcar recreaciones o montajes como ilustrativos.
 - **Identidad, operación y derechos.** Confirmar vehículos, rotulación, ropa, medios y maniobras con NandoGP. Registrar titularidad, permisos, requisitos de atribución y consentimiento de las personas. Las referencias de terceros requieren derechos verificados. El material de MEP queda excluido como fuente de imágenes.
 - **Calidad y accesibilidad.** Comprobar unicidad de la toma, archivo legible, tamaño, peso, encuadre en móvil y escritorio y alt según la foto definitiva. Revisar con la persona responsable una muestra piloto antes de completar el lote. Mantener como pendientes los IDs afectados por cualquier bloqueo.
+
+## Uso de los slots en Astro
+
+[GEN-164](https://linear.app/genesisnavarra/issue/GEN-164) usa el manifiesto para
+resolver cada posición a partir de la URL, el nombre de la ranura y, para
+tarjetas o reutilizaciones, la ficha de origen. El slot lee las exportaciones
+de un ID `integrado` que estén declaradas y presentes en
+`public/visual-assets/`. Los nombres de exportación y perfiles no cambian.
+Un archivo suelto en esa carpeta no se publica como imagen de un slot.
+Cuando se incorpora una exportación, el próximo build actualiza todos sus usos
+sin editar las páginas. El texto alternativo procede de la entrega aprobada.
+Las tarjetas conservan el nombre visible de su enlace y llevan alt vacío.
+
+El recorte es 16:9 en escritorio y 4:3 en móvil para el hero, y 4:3 para
+tarjetas y detalles. El hero usa el punto focal del mismo perfil en ambos
+tamaños y la tarjeta obtiene las variantes del perfil `card` del mismo ID.
+La prueba sintética de `S03-hero` confirmó que esa composición admite ambos
+recortes del hero. GEN-165 puede definir otro perfil de exportación si una
+foto definitiva requiere dirección de arte distinta en móvil.
+
+En `pnpm dev`, en Vercel Preview y en un build local con
+`NANDOGP_VISUAL_PREVIEW=1 pnpm build`, los huecos pendientes muestran un fondo
+decorativo con la misma caja que la imagen. Se puede revisar ese build con
+`pnpm preview`. Los builds normales y Vercel Production omiten los huecos
+pendientes y conservan todo el contenido y los enlaces. Las tres fotos
+heredadas mantienen su posición junto al contenido de las fichas. Para la
+preparación de trayectos se comparte `S03-detail` cuando esté integrado. La
+reutilización condicionada de `Carrousel-Nando-1.webp` en los destinos sigue
+sujeta a permiso.

@@ -14,6 +14,7 @@ export default defineConfig({
         "src/infrastructure/**/*.ts",
         "src/lib/googleAds.ts",
         "src/presentation/IslandBoundary.tsx",
+        "src/presentation/visualSlots.ts",
       ],
       thresholds: {
         "src/config/sitePaths.ts": {

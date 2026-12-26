@@ -2,6 +2,8 @@
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ServiceContact from "../../components/ServiceContact.astro";
+import VisualHero from "../../components/VisualHero.astro";
+import VisualSlot from "../../components/VisualSlot.astro";
 import { publishedNationalRoutes } from "../../config/nationalRoutePages";
 import { WEBSITE_SCHEMA } from "../../config/schema";
 import { nationalHubPath } from "../../config/servicePages";
@@ -37,15 +39,25 @@ const schemas = [
         current={title}
         parent={{ href: nationalHubPath, label: "Ver destinos desde Pamplona" }}
       />
-      <h1 class="font-display text-3xl font-bold text-brand-ivory sm:text-5xl">
-        {title}
-      </h1>
-      <section aria-labelledby="route-preparation" class="max-w-3xl space-y-3">
-        <h2 id="route-preparation" class="font-display text-2xl font-bold">
-          Qué indicar al pedir presupuesto
-        </h2>
-        <h3 class="font-display text-xl font-bold">{preparation.heading}</h3>
-        <p class="leading-relaxed text-brand-sand">{preparation.detail}</p>
+      <VisualHero path={path} title={title} />
+      <section
+        aria-labelledby="route-preparation"
+        class="grid items-start gap-6 md:has-[figure]:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]"
+      >
+        <div class="max-w-3xl space-y-3">
+          <h2 id="route-preparation" class="font-display text-2xl font-bold">
+            Qué indicar al pedir presupuesto
+          </h2>
+          <h3 class="font-display text-xl font-bold">{preparation.heading}</h3>
+          <p class="leading-relaxed text-brand-sand">{preparation.detail}</p>
+        </div>
+        <VisualSlot
+          path={nationalHubPath}
+          slot="detail"
+          showPlaceholder={false}
+          class="max-w-80"
+          sizes="20rem"
+        />
       </section>
       <ServiceContact />
     </article>

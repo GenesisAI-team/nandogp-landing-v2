@@ -1,6 +1,7 @@
 ---
+import VisualSlot from "../components/VisualSlot.astro";
 import { contactChannels } from "../config/contact";
-import { contactPath, legalPaths } from "../config/sitePaths";
+import { aboutPath, contactPath, legalPaths } from "../config/sitePaths";
 import InformationLayout from "../layouts/InformationLayout.astro";
 
 const seo = {
@@ -64,4 +65,18 @@ const linkClass =
       .
     </p>
   </section>
+  <div class="hidden items-start gap-6 has-[figure]:grid sm:grid-cols-2">
+    <VisualSlot
+      path={contactPath}
+      subject={aboutPath}
+      slot="equipo"
+      sizes="(min-width: 72rem) 32rem, (min-width: 40rem) 50vw, 100vw"
+    />
+    <VisualSlot
+      path={contactPath}
+      subject={aboutPath}
+      slot="vehiculo"
+      sizes="(min-width: 72rem) 32rem, (min-width: 40rem) 50vw, 100vw"
+    />
+  </div>
 </InformationLayout>

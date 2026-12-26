@@ -2,10 +2,12 @@
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ServiceContact from "../../components/ServiceContact.astro";
+import VisualCard from "../../components/VisualCard.astro";
+import VisualHero from "../../components/VisualHero.astro";
 import { localityIndex, publishedLocalities } from "../../config/localityPages";
 import { WEBSITE_SCHEMA } from "../../config/schema";
 import { publishedServices } from "../../config/servicePages";
-import { canonicalUrl } from "../../config/sitePaths";
+import { canonicalUrl, serviceIndexPath } from "../../config/sitePaths";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 
 export const getStaticPaths = (() =>
@@ -41,9 +43,7 @@ const schemas = [
         current={title}
         parent={{ href: localityIndex.path, label: "Ver zonas de mudanzas" }}
       />
-      <h1 class="font-display text-3xl font-bold text-brand-ivory sm:text-5xl">
-        {title}
-      </h1>
+      <VisualHero path={path} title={title} />
       <section aria-labelledby="local-preparation" class="max-w-3xl space-y-3">
         <h2 id="local-preparation" class="font-display text-2xl font-bold">
           Qué indicar al pedir presupuesto
@@ -51,24 +51,22 @@ const schemas = [
         <h3 class="font-display text-xl font-bold">{preparation.heading}</h3>
         <p class="leading-relaxed text-brand-sand">{preparation.detail}</p>
       </section>
+      <ServiceContact />
       <nav aria-labelledby="local-services">
         <h2 id="local-services" class="font-display text-xl font-bold">
           Servicios para tu traslado
         </h2>
-        <ul class="mt-2 flex flex-wrap gap-x-6">
+        <ul class="mt-4 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
           {relatedServices.map((entry) => (
-            <li>
-              <a
-                href={entry.path}
-                class="inline-flex min-h-11 items-center rounded-sm text-brand-sand underline underline-offset-4 hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-sand"
-              >
-                {entry.title}
-              </a>
-            </li>
+            <VisualCard
+              path={entry.path}
+              title={entry.title}
+              catalog={serviceIndexPath}
+              heading="h3"
+            />
           ))}
         </ul>
       </nav>
-      <ServiceContact />
     </article>
   </main>
 </SiteLayout>

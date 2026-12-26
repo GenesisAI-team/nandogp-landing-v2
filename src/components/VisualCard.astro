@@ -1,0 +1,41 @@
+---
+import type { CommercialPath } from "../config/sitePaths";
+import VisualSlot from "./VisualSlot.astro";
+
+interface Props {
+  path: CommercialPath;
+  title: string;
+  catalog: CommercialPath;
+  description?: string;
+  heading?: "h2" | "h3";
+}
+
+const {
+  path,
+  title,
+  catalog,
+  description,
+  heading: Heading = "h2",
+} = Astro.props;
+---
+
+<li class="rounded-2xl border border-brand-peach/35 p-5">
+  <VisualSlot
+    path={catalog}
+    subject={path}
+    slot="card"
+    class="mb-4"
+    sizes="(min-width: 72rem) 20rem, (min-width: 48rem) 33vw, (min-width: 40rem) 50vw, 100vw"
+  />
+  <Heading class="font-display text-xl font-bold">
+    <a
+      href={path}
+      class="inline-flex min-h-11 items-center rounded-sm text-brand-ivory underline decoration-brand-coral underline-offset-4 hover:text-brand-coral focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-sand"
+    >
+      {title}
+    </a>
+  </Heading>
+  {description && (
+    <p class="mt-3 leading-relaxed text-brand-peach">{description}</p>
+  )}
+</li>
