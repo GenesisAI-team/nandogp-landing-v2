@@ -1,8 +1,10 @@
 import type { CommercialPath } from "../config/sitePaths";
 import {
+  exportFilename,
   imageProfiles,
   plannedOriginals,
-  plannedReuses,
+  visualAssetDirectory,
+  visualPlacements,
   type OriginalId,
 } from "../config/visualAssetManifest";
 
@@ -10,32 +12,18 @@ type Original = (typeof plannedOriginals)[OriginalId];
 export type VisualSlotName = Original["primary"]["slot"];
 type ImageProfile = keyof typeof imageProfiles;
 
-const originalIds = Object.keys(plannedOriginals) as OriginalId[];
-export const visualAssetDirectory = "visual-assets";
-
 export function findVisualSlot(
   path: CommercialPath,
   slot: VisualSlotName,
   subject: CommercialPath = path,
 ): { id: OriginalId; profile: ImageProfile } | undefined {
-  for (const id of originalIds) {
-    const { canonicalPath, primary } = plannedOriginals[id];
-    if (
-      canonicalPath === subject &&
-      primary.path === path &&
-      primary.slot === slot
-    ) {
-      return { id, profile: primary.profile };
-    }
-  }
-
-  const reuse = plannedReuses.find(
+  const placement = visualPlacements.find(
     (entry) =>
       entry.path === path &&
       entry.slot === slot &&
       plannedOriginals[entry.id].canonicalPath === subject,
   );
-  if (reuse) return { id: reuse.id, profile: reuse.profile };
+  if (placement) return { id: placement.id, profile: placement.profile };
 }
 
 export function resolveVisualImage(
@@ -49,7 +37,7 @@ export function resolveVisualImage(
 
   const sources = imageProfiles[profile].variants.flatMap(
     ({ pixels: [width, height] }) => {
-      const filename = `${fileStem}-${profile}-${width}w.webp`;
+      const filename = exportFilename(fileStem, profile, width);
       const declared = delivery.exports.some(
         (entry) => entry.filename === filename,
       );
