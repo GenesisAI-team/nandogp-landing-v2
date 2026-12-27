@@ -28,7 +28,9 @@ test.describe("HTML without JavaScript", () => {
     page,
     request,
   }) => {
-    expect((await page.goto("/"))?.status()).toBe(200);
+    expect(
+      (await page.goto("/", { waitUntil: "domcontentloaded" }))?.status(),
+    ).toBe(200);
     await expect(page).toHaveTitle("Mudanzas en Pamplona y Navarra · NandoGP");
     await expect(page.locator("h1")).toHaveText(
       "Mudanzas en Pamplona y Navarra",
@@ -68,9 +70,13 @@ test.describe("HTML without JavaScript", () => {
     );
     expect(schemas.join()).not.toMatch(/guardamuebles/i);
 
-    for (const [path, heading] of Object.entries(legalPages)) {
+    for (const path of Object.keys(legalPages)) {
       await expect(page.locator(`footer a[href="${path}"]`)).toBeVisible();
-      expect((await page.goto(path))?.status()).toBe(200);
+    }
+    for (const [path, heading] of Object.entries(legalPages)) {
+      expect(
+        (await page.goto(path, { waitUntil: "domcontentloaded" }))?.status(),
+      ).toBe(200);
       await expect(page.locator("h1")).toHaveText(heading);
       await expect(page.locator("link[rel=canonical]")).toHaveAttribute(
         "href",
@@ -82,14 +88,15 @@ test.describe("HTML without JavaScript", () => {
       );
       await expect(page.locator("main a[href='/']").first()).toBeVisible();
       await expect(page.locator("footer a[href='/servicios/']")).toBeVisible();
-      await page.goto("/");
     }
 
     for (const path of [
       "/servicios/guardamuebles",
       "/servicios/guardamuebles/",
     ]) {
-      expect((await page.goto(path))?.status()).toBe(404);
+      expect(
+        (await page.goto(path, { waitUntil: "domcontentloaded" }))?.status(),
+      ).toBe(404);
     }
     await expect(page.locator("h1")).toHaveText("Página no encontrada");
     await expect(page.locator("meta[name=robots]")).toHaveAttribute(
