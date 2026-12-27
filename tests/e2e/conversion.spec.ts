@@ -111,46 +111,54 @@ test.describe("GEN-77 sin JavaScript", () => {
     expect(locations.sort()).toEqual(
       [...approvedPaths].map((path) => siteOrigin + path).sort(),
     );
-    const pending = new Set(["/"]);
-    const pages = new Map<string, { ids: string[]; urls: string[] }>();
-    for (const path of pending) {
-      expect(
-        (await page.goto(path, { waitUntil: "domcontentloaded" }))?.status(),
-        path,
-      ).toBe(200);
-      await expect(page.locator("link[rel=canonical]")).toHaveAttribute(
-        "href",
-        siteOrigin + path,
-      );
-      const data = await page.evaluate(() => ({
-        ids: [...document.querySelectorAll("[id]")].map(
-          (element) => element.id,
-        ),
-        urls: [...document.querySelectorAll<HTMLAnchorElement>("a[href]")]
-          .map((link) => new URL(link.href))
-          .filter((url) => url.origin === location.origin)
-          .map((url) => url.pathname + url.hash),
-      }));
-      pages.set(path, data);
-      for (const href of data.urls) {
-        const destination = href.split("#")[0];
-        expect(
-          approvedPaths.has(destination),
-          `${path} → ${href}`,
-        ).toBeTruthy();
-        pending.add(destination);
-      }
-    }
-    expect([...pages.keys()].sort()).toEqual([...approvedPaths].sort());
-    for (const [path, { urls }] of pages) {
-      for (const href of new Set(urls)) {
+    const responses = await Promise.all(
+      [...approvedPaths].map(async (path) => {
+        const response = await request.get(path, { maxRedirects: 0 });
+        expect(response.status(), path).toBe(200);
+        return { path, url: response.url(), html: await response.text() };
+      }),
+    );
+    const pages = new Map(
+      await page.evaluate((responses) => {
+        const parser = new DOMParser();
+        return responses.map(({ path, url, html }) => {
+          const document = parser.parseFromString(html, "text/html");
+          const base = new URL(url);
+          return [
+            path,
+            {
+              canonical: document
+                .querySelector("link[rel=canonical]")
+                ?.getAttribute("href"),
+              ids: [...document.querySelectorAll("[id]")].map(
+                (element) => element.id,
+              ),
+              urls: [...document.querySelectorAll("a[href]")]
+                .map((link) => new URL(link.getAttribute("href")!, base))
+                .filter((url) => url.origin === base.origin)
+                .map((url) => url.pathname + url.hash),
+            },
+          ] as const;
+        });
+      }, responses),
+    );
+    const reachable = new Set(["/"]);
+    for (const path of reachable) {
+      const data = pages.get(path)!;
+      expect(data.canonical, path).toBe(siteOrigin + path);
+      for (const href of new Set(data.urls)) {
         const [destination, fragment] = href.split("#");
-        if (fragment)
-          expect(pages.get(destination)?.ids, `${path} → ${href}`).toContain(
+        const target = pages.get(destination);
+        expect(target, `${path} → ${href}`).toBeDefined();
+        if (fragment) {
+          expect(target?.ids, `${path} → ${href}`).toContain(
             decodeURIComponent(fragment),
           );
+        }
+        reachable.add(destination);
       }
     }
+    expect([...reachable].sort()).toEqual([...approvedPaths].sort());
     await page.goto("/");
     const destinations = page
       .locator("footer")

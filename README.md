@@ -85,6 +85,11 @@ La suite de Playwright contrasta el sitemap con las 48 URLs aprobadas, recorre l
 
 El [contrato visual](docs/identidad-visual-y-assets.md) documenta la auditoría de recursos, los 65 originales pendientes y la sustitución por ID. El [manifiesto tipado](src/config/visualAssetManifest.ts) registra las posiciones, reutilizaciones y perfiles de entrega para Content Factory.
 
+GEN-165 comprueba los archivos y perfiles por ID con `pnpm assets:report`,
+parte de `pnpm verify`. `pnpm assets:launch` exige además completar la entrega
+y su aprobación. El [flujo de entrega y sustitución](docs/identidad-visual-y-assets.md#comprobación-de-entregas-en-gen-165)
+describe la validación por tandas y la revisión del lanzamiento.
+
 ## Entorno y verificaciones
 
 Versiones fijadas para desarrollo y CI: Node **22.24.0** (`.node-version`), Corepack **0.36.0** y pnpm **10.34.10** (`packageManager`). Astro 7 requiere al menos Node 22.23.4. Usa un gestor de Node para activar 22.24.0 y prepara Corepack antes de instalar el proyecto.

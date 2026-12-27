@@ -29,6 +29,8 @@ interface ImageProfile {
   crop: { desktop: CropRatio; mobile: CropRatio; defaultFocal: FocalPoint };
 }
 
+export const visualAssetDirectory = "visual-assets";
+
 export const imageProfiles = {
   hero: {
     ratio: "16:9",
@@ -85,7 +87,7 @@ type Delivery =
   | typeof pendingDelivery
   | (DeliveredAsset & { status: "aprobado" | "integrado" });
 
-interface PlannedOriginal {
+export interface PlannedOriginal {
   slug: string;
   canonicalPath: CommercialPath;
   fileStem: string;
@@ -796,6 +798,26 @@ export const plannedReuses = [
   { id: "F01", path: contactPath, slot: "equipo", profile: "detail" },
   { id: "F02", path: contactPath, slot: "vehiculo", profile: "detail" },
 ] as const satisfies readonly AssetReuse[];
+
+export function exportFilename(
+  fileStem: string,
+  profile: keyof typeof imageProfiles,
+  width: number,
+) {
+  return `${fileStem}-${profile}-${width}w.webp`;
+}
+
+export function getVisualPlacements(deliveries = plannedOriginals) {
+  return [
+    ...(Object.keys(deliveries) as OriginalId[]).map((id) => ({
+      id,
+      ...deliveries[id].primary,
+    })),
+    ...plannedReuses,
+  ];
+}
+
+export const visualPlacements = getVisualPlacements();
 
 interface ExistingAsset {
   pixels: Dimensions;

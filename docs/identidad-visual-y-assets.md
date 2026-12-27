@@ -78,3 +78,43 @@ heredadas mantienen su posición junto al contenido de las fichas. Para la
 preparación de trayectos se comparte `S03-detail` cuando esté integrado. La
 reutilización condicionada de `Carrousel-Nando-1.webp` en los destinos sigue
 sujeta a permiso.
+
+## Comprobación de entregas en GEN-165
+
+1. Coloca el master sin modificar en `visual-masters/{fileStem}-master.{ext}`.
+   El validador admite JPEG, PNG, TIFF y WebP de una sola imagen. Los masters
+   quedan fuera del directorio público. Coloca las exportaciones WebP en
+   `public/visual-assets/{fileStem}-{perfil}-{ancho}w.webp`. Usa un recorte
+   aprobado por perfil y solo los tamaños de `imageProfiles`.
+2. Registra `delivery` en la fila del mismo ID, con dimensiones y bytes reales
+   del master y de cada exportación, origen, autor, derechos, procedencia
+   geográfica en localidades y destinos, clasificación, punto focal, alt y
+   referencia de aprobación. El estado `aprobado` permite comprobar archivos
+   antes de servirlos. Pasa el ID a `integrado` cuando se apruebe renderizar
+   los perfiles disponibles. Una entrega parcial puede tener un hero
+   integrado y su tarjeta pendiente. Para sustituir un archivo conserva su
+   ID y nombre y actualiza sus medidas, recorte, texto y aprobación si cambian.
+3. Ejecuta `pnpm assets:report` para comprobar una tanda. El informe indica
+   cuántas posiciones se renderizan, cuántas tienen todos sus tamaños y qué
+   falta por ID, URL y ranura. Sale con código 1 ante errores técnicos, como
+   pares ID/ruta inválidos, ficheros huérfanos o duplicados por contenido exacto,
+   tipos o dimensiones incorrectos y peso fuera de los límites. Los
+   pendientes editoriales y las exportaciones aún ausentes se informan sin
+   bloquear `pnpm verify` ni el build ordinario.
+4. Ejecuta `NANDOGP_VISUAL_PREVIEW=1 pnpm build` y `pnpm preview` para revisar
+   el recorte, las etiquetas ilustrativas, textos y enlaces en móvil y
+   escritorio. Se renderizan únicamente las exportaciones válidas del perfil
+   registrado para cada posición. Astro compone `srcset` con los WebP ya
+   optimizados y aprobados. Servir esos archivos directamente conserva el
+   recorte y la calidad acordados y evita volver a comprimirlos, interpolar
+   originales o multiplicar variantes en el build. El hero real carga con
+   prioridad y los detalles y tarjetas usan carga diferida. Las fotos
+   existentes y la imagen social conservan su uso.
+5. Antes de autorizar un lanzamiento, ejecuta `pnpm assets:launch`. Exige los
+   masters, tamaños, derechos, alts y aprobaciones de las 75 posiciones. La
+   revisión humana confirma que los permisos y textos corresponden a cada
+   imagen y que el recorte es válido. Con una entrega incompleta de
+   `S03-hero`, el informe contiene `S03-hero | /servicios/ | card | export missing`.
+   Incorporar las exportaciones de tarjeta resuelve esa posición sin editar
+   la plantilla. La reutilización condicionada de la foto heredada en rutas
+   nacionales requiere permiso antes de comenzar a usarla.

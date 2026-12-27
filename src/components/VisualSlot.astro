@@ -1,12 +1,10 @@
 ---
-import { statSync } from "node:fs";
-import { join } from "node:path";
 import type { CommercialPath } from "../config/sitePaths";
 import { imageProfiles, plannedOriginals } from "../config/visualAssetManifest";
+import { getVisualExports } from "../infrastructure/visualAssetRendering";
 import {
   findVisualSlot,
   resolveVisualImage,
-  visualAssetDirectory,
   type VisualSlotName,
 } from "../presentation/visualSlots";
 
@@ -31,15 +29,13 @@ const {
 } = Astro.props;
 const placement = findVisualSlot(path, slot, subject);
 const profile = placement && imageProfiles[placement.profile];
+const usableExports = await getVisualExports(import.meta.env.DEV, Astro.locals);
 const image =
   placement &&
   resolveVisualImage(
     plannedOriginals[placement.id],
     placement.profile,
-    (filename) =>
-      statSync(join("public", visualAssetDirectory, filename), {
-        throwIfNoEntry: false,
-      })?.isFile() === true,
+    (filename) => usableExports.has(filename),
     slot === "card",
   );
 const vercelEnv = process.env.VERCEL_ENV;
